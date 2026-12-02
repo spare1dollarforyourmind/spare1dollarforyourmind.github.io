@@ -179,6 +179,24 @@ pre{overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.step{animation:none}.fill{transition:none}}
 @media(max-width:380px){.row{grid-template-columns:minmax(0,1fr)}.in{padding:18px 16px 20px}}
+.sec{font:800 18px Fredoka,Nunito,sans-serif;margin:28px 0 12px;text-align:left}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:left}
+.how li{display:flex;align-items:center;gap:12px}
+.how .hn{flex:none;width:36px;height:36px;border-radius:50%;color:#fff;font:800 17px Nunito,sans-serif;display:grid;place-items:center}
+.how b{display:block}.how small{display:block;color:var(--soft);font-size:14px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.tool{border:2px solid var(--line);border-radius:16px;padding:12px}
+.tool b{display:block;font:800 18px Fredoka,Nunito,sans-serif;color:var(--blue)}
+.tool span{display:block;line-height:1.35;margin-top:4px;font-size:13px;color:var(--soft);font-weight:700}
+.doc{display:flex;align-items:center;gap:12px;margin-top:22px;padding:12px 14px;border-radius:18px;background:var(--blue2);text-align:left}
+.doc .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font:800 18px Nunito,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.doc b{display:block;font-size:17px}.doc span{display:block;line-height:1.35;font-size:14px;color:var(--soft);font-weight:700}
+.priv{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,#2fae7a 10%,var(--card));text-align:left;font-size:15px}
+.priv svg{flex:none;margin-top:1px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent);transform:translateY(120%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn{max-width:528px;margin:0 auto}
+.home-pad{height:70px}
 </style>
 </head>
 <body>
@@ -331,7 +349,22 @@ function views(){
     <div class="peek-c"><div class="rh"><span class="ico">${ICON.brain}</span><div><p class="rt">Memory check</p><p class="rb">Within the normal range</p></div></div>
      <div class="meter"><div class="segs"><div class="seg" style="flex:2;background:#2fae7a"><span>Normal</span></div><div class="seg" style="flex:7;background:#ff7a59"><span>Needs assessment</span></div></div><div class="pin" style="left:12.5%"><b>1</b></div></div><div class="scale"><span>0</span><span>Cut-off 2</span><span>8</span></div>
      <ul class="peek-l"><li><span class="sd"></span>Your score and what it means</li><li><span class="sd"></span>Areas that stood out</li><li><span class="sd"></span>Next steps, emailed to you</li></ul></div></div>
-   </div></div>`,
+   <h3 class="sec">How it works</h3>
+   <ol class="how">
+    <li><span class="hn" style="background:#2f6fdc">1</span><span><b>Answer 25 questions</b><small>About 2 minutes, on your phone</small></span></li>
+    <li><span class="hn" style="background:#ffb020">2</span><span><b>Pay $1 securely</b><small>PayPal or any debit or credit card</small></span></li>
+    <li><span class="hn" style="background:#2fae7a">3</span><span><b>See your results</b><small>On screen straight away, plus a copy by email</small></span></li>
+   </ol>
+   <h3 class="sec">Based on trusted screening tools</h3>
+   <div class="tools">
+    <div class="tool"><b>AD8</b><span>Memory screening, Washington University</span></div>
+    <div class="tool"><b>ASRS v1.1</b><span>Adult ADHD screening, World Health Organization</span></div>
+   </div>
+   <div class="doc"><span class="av">ST</span><div><b>Dr Shoaib Tariq</b><span>Psychiatrist · reviews every check</span></div></div>
+   <div class="priv"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#2fae7a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2fae7a" stroke-width="2.5"/></svg><span><b>Private and confidential.</b> Your answers are seen only by the doctor and never shared or sold.</span></div>
+   <p class="note">A screening helps you decide whether to see a doctor. It is not a diagnosis.</p>
+   <div class="home-pad"></div>
+   </div></div><div class="sticky" id="sticky"><button class="btn" data-go="next">Start the check · $1</button></div>`,
  ()=>`<div class="card">${banner('#ffc93c','two')}<div class="in">
    <h2>Who is this check for?</h2><p class="hint">Family members often notice memory changes first.</p>
    <div class="opts">${[['self','For myself','I am answering about me'],['family','For a family member','Parent, spouse or relative']].map(([v,t,s])=>`<button class="opt${st.who===v?' on':''}" data-who="${v}"><span class="dot"></span><span>${t}<small>${s}</small></span><span class="ico">${ICON[v==='self'?'one':'two']}</span></button>`).join('')}</div>
@@ -542,6 +575,7 @@ app.addEventListener('click',ev=>{
   if(b.dataset.ans){const[id,v]=b.dataset.ans.split(':');st.a[id]=id.startsWith('foc')?+v:v;render();setTimeout(()=>go('next'),260);return}
   if(b.dataset.pay){save();if(st.pay!==b.dataset.pay)st.paid=false;st.pay=b.dataset.pay;render()}
 });
+window.addEventListener('scroll',()=>{const k=document.getElementById('sticky');if(!k)return;const b=document.querySelector('.price-tag+.btn');k.classList.toggle('show',!!b&&b.getBoundingClientRect().bottom<0)},{passive:true});
 app.addEventListener('change',ev=>{if(ev.target.id==='country'){st.country=ev.target.value;st.pay='';st.paid=false}});
 app.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type!=='checkbox'){ev.preventDefault();go('next')}});
 back.addEventListener('click',()=>{save();if(st.step>0){st.step--;render()}});
