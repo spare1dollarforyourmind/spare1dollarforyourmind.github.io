@@ -219,17 +219,6 @@ const CH=[{v:'yes',t:'Yes, a change',s:'Noticed in the last several years',c:'#f
 const FR=[{v:0,t:'Never',c:'#2fae7a'},{v:1,t:'Rarely',c:'#1a9fb8'},{v:2,t:'Sometimes',c:'#e0a400'},{v:3,t:'Often',c:'#f08c00'},{v:4,t:'Very often',c:'#e0457b'}];
 // Country, sample price and local payment options
 const C=(n,p,pay)=>({n,p,pay});
-/* PAYMENT LINKS: paste a hosted payment link for each method.
-   Card / Apple Pay / Google Pay / PayPal: a Stripe Payment Link (https://buy.stripe.com/...) handles all of these in one link.
-   Local wallets (JazzCash, Easypaisa, UPI, bKash...): use the hosted payment link from your merchant account or gateway.
-   "*" applies to every country; a country name overrides it. Leave '' for methods you have not connected. */
-const PAY_LINKS={
- '*':{'Card':'','Apple Pay':'','Google Pay':'','PayPal':''},
- 'Pakistan':{'JazzCash':'','Easypaisa':'','Card':''},
- 'India':{'UPI':'','Paytm':'','Card':''}
-};
-const payLink=(c,m)=>{let L=(PAY_LINKS[c.n]||{})[m]||PAY_LINKS['*'][m]||'';if(!L)return '';
-  try{const u=new URL(L);if(u.protocol!=='https:')return '';if(u.hostname==='revolut.me')return u.toString();if(u.hostname.endsWith('stripe.com')){u.searchParams.set('client_reference_id',st.ref);if(st.email)u.searchParams.set('prefilled_email',st.email)}else u.searchParams.set('ref',st.ref);return u.toString()}catch(e){return ''}};
 const CARD=['Card','Apple Pay','Google Pay'];
 const COUNTRIES={
  'Asia & Middle East':[C('Pakistan','$1',CARD),C('India','$1',CARD),C('Bangladesh','$1',CARD),C('Sri Lanka','$1',CARD),C('Nepal','$1',CARD),C('Afghanistan','$1',CARD),C('United Arab Emirates','$1',CARD),C('Saudi Arabia','$1',CARD),C('Qatar','$1',CARD),C('Kuwait','$1',CARD),C('Oman','$1',CARD),C('Bahrain','$1',CARD),C('Malaysia','$1',CARD),C('Singapore','$1',CARD),C('Indonesia','$1',CARD),C('Philippines','$1',CARD),C('Thailand','$1',CARD),C('Vietnam','$1',CARD),C('China','$1',CARD),C('Hong Kong','$1',CARD),C('Japan','$1',CARD),C('South Korea','$1',CARD),C('Turkey','$1',CARD)],
@@ -239,7 +228,7 @@ const COUNTRIES={
 };
 const ALL=Object.values(COUNTRIES).flat();
 const cty=()=>ALL.find(c=>c.n===st.country)||ALL[ALL.length-1];
-const blank=()=>({verified:false,payErr:'',payId:'',step:0,who:'',test:'',name:'',age:'',sex:'',country:'',rel:'',a:{},email:'',email2:'',c1:false,c2:false,c3:false,pay:'',paid:false,ref:''});
+const blank=()=>({verified:false,payErr:'',payId:'',mail:'',mailTried:false,step:0,who:'',test:'',name:'',age:'',sex:'',country:'',rel:'',a:{},email:'',email2:'',c1:false,c2:false,c3:false,pay:'',paid:false,ref:''});
 let st=blank();
 const app=document.getElementById('app'),fill=document.getElementById('fill'),count=document.getElementById('count'),back=document.getElementById('back');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -384,7 +373,7 @@ function views(){
      </section>`};
    const keys=Object.keys(R),flags=keys.filter(k=>R[k].flag).length;
    const tile=k=>`<div class="tile" style="--c:${R[k].flag?'#ff7a59':'#2fae7a'}"><span class="ico">${ICON[k==='memory'?'brain':'target']}</span><b>${k==='memory'?'Memory':'Focus'}</b><span>${R[k].flag?'Talk to a doctor':'Normal range'}</span></div>`;
-   const next=[['mail',`A copy goes to ${esc(st.email)}`],['id','A doctor reviews the answers within 24 hours'],['clipS',flags?'Book a full assessment to confirm or rule things out':'Repeat the check in a year, or sooner if things change']];
+   const next=[['mail',`<span id="mailnote">${mailMsg()}</span>`],['id','A doctor reviews the answers within 24 hours'],['clipS',flags?'Book a full assessment to confirm or rule things out':'Repeat the check in a year, or sooner if things change']];
    return `<div class="card"><div class="in done">
    <div class="rhero">${resHero()}</div>
    <h2>${poss} results</h2>
@@ -451,7 +440,30 @@ function loadPP(){
     s.onload=res;s.onerror=()=>{ppLoading=null;rej(new Error('load'))};document.head.appendChild(s)});
   return ppLoading;
 }
-function unlock(id){st.verified=true;st.payId=id;V=views();st.step=V.length-1;st.loading=true;render();setTimeout(()=>{st.loading=false;render()},2000)}
+/* EMAIL RESULTS via EmailJS (public IDs only; safe to keep in this file) */
+const EMAILJS={service:'service_a41ycu3',template:'template_0x59x3l',key:'UTs4gmbumM2bZDnsJ'};
+function mailMsg(){const e=esc(st.email);return st.mail==='sent'?`A copy has been emailed to ${e}`:st.mail==='failed'?`We could not email ${e} just now. Please use "Copy my results" below.`:`Sending a copy to ${e}…`}
+function setMail(v){st.mail=v;const el=document.getElementById('mailnote');if(el)el.innerHTML=mailMsg()}
+function emailBody(){
+  const R=results(qlist()),lines=[],steps=[];
+  for(const [k,r] of Object.entries(R)){
+    lines.push(k==='memory'?'MEMORY CHECK (AD8 format)':'ATTENTION AND FOCUS CHECK (ASRS v1.1 format)','Result: '+r.band,'Score: '+r.score,r.meaning,'Areas that stood out: '+(r.items.filter(i=>i.hit).map(i=>i.label).join(', ')||'none'),'');
+    r.tips.forEach(t=>{if(!steps.includes(t))steps.push(t)});
+  }
+  return {results:lines.join('\n').trim(),next_steps:steps.map(t=>'- '+t).join('\n')};
+}
+async function sendEmail(){
+  if(st.mailTried)return;st.mailTried=true;setMail('sending');
+  const b=emailBody(),checks={mem:'Memory check',foc:'Attention and focus check',both:'Memory and attention checks'};
+  try{
+    const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{
+        to_email:st.email,to_name:st.name,ref:st.ref,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),
+        check:checks[st.test]||'',results:b.results,next_steps:b.next_steps,age:st.age,country:st.country,relation:st.rel||'Self',payment_id:st.payId||''}})});
+    setMail(r.ok?'sent':'failed');
+  }catch(e){setMail('failed')}
+}
+function unlock(id){st.verified=true;st.payId=id;st.mail='sending';setTimeout(sendEmail,2100);V=views();st.step=V.length-1;st.loading=true;render();setTimeout(()=>{st.loading=false;render()},2000)}
 function mountPP(){
   const box=document.getElementById('ppbox');if(!box||box.dataset.on)return;box.dataset.on='1';
   if(!PAYPAL_CLIENT_ID){box.innerHTML='<p class="hint">Payments are being set up. Please check back soon.</p>';return}
