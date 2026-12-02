@@ -46,7 +46,7 @@ main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
 .card{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 28px -18px rgba(23,32,66,.35)}
 .band{height:14px;background:var(--blue)}
 .in{padding:22px 20px 24px}
-.hero{background:var(--blue);position:relative;height:240px}
+.hero{background:#eaf2ff;position:relative;height:240px}
 .ban{height:88px;position:relative;overflow:hidden}
 .ban svg{position:absolute;inset:0;width:100%;height:100%}
 .ico{flex:none;width:52px;height:52px;margin-left:auto}
@@ -122,9 +122,19 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
 .peek-l{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;font-weight:700;font-size:15px}
 .peek-l li{display:flex;align-items:center;gap:10px}
 .hpulse{transform-box:fill-box;transform-origin:center;animation:beat 1.8s ease-in-out infinite}
+@keyframes walkL{from{transform:translateX(-190px)}to{transform:none}}
+@keyframes walkR{from{transform:translateX(230px)}to{transform:none}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@keyframes popin{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+.walkL{animation:walkL 2.2s cubic-bezier(.3,.6,.4,1) both}
+.walkR{animation:walkR 2.2s cubic-bezier(.3,.6,.4,1) both}
+.bob{animation:bob .37s ease-in-out 6}
+.popin{transform-box:fill-box;transform-origin:20% 100%;animation:popin .6s ease-out 2.2s both}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+.hsway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
 .hfloat{animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.hpulse,.hfloat{animation:none}}
+@media(prefers-reduced-motion:reduce){.hpulse,.hfloat,.hsway,.walkL,.walkR,.bob,.popin{animation:none;opacity:1}}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;padding:12px 8px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid var(--c)}
 .tile .ico{margin:0;width:44px;height:44px}
 .tile b{font-size:17px}
@@ -294,8 +304,9 @@ function person(x,y,sc,o){
    ${clip}${cane}
    <rect x="-6" y="-141" width="12" height="15" fill="${sk}"/>
    <circle cx="0" cy="-157" r="19" fill="${sk}"/><path d="M8 -172 A19 19 0 0 1 8 -140 A21 21 0 0 0 8 -172Z" fill="#000" opacity=".08"/>
-   <circle cx="-7" cy="-158" r="2" fill="${INK}"/><circle cx="7" cy="-158" r="2" fill="${INK}"/>
-   <path d="M-6 -149 Q0 -144 6 -149" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <path d="M-10 -157 Q-7 -161 -4 -157 M4 -157 Q7 -161 10 -157" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <circle cx="-11" cy="-150" r="3.2" fill="#ff7a8a" opacity=".45"/><circle cx="11" cy="-150" r="3.2" fill="#ff7a8a" opacity=".45"/>
+   <path d="M-7 -150 Q0 -142 7 -150 Z" fill="#ffffff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
    ${front}${glasses}</g>`;
 }
 const ICON={
@@ -323,15 +334,22 @@ function banner(col,ic){
 }
 function scene(){
   return `<svg viewBox="0 0 590 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <rect width="590" height="240" fill="#2f6fdc"/>
-   <circle cx="300" cy="120" r="150" fill="#3d7ce6"/><circle cx="300" cy="120" r="100" fill="#4a86ea"/>
-   <rect x="0" y="214" width="590" height="26" fill="#2a62c7"/>
-   <g transform="translate(80 214)"><rect x="-16" y="-34" width="32" height="34" rx="4" fill="#ff7a59"/><ellipse cx="-12" cy="-58" rx="9" ry="22" fill="#2fae7a" transform="rotate(-20 -12 -58)"/><ellipse cx="10" cy="-62" rx="9" ry="24" fill="#3cc28c" transform="rotate(18 10 -62)"/><ellipse cx="0" cy="-70" rx="8" ry="22" fill="#2fae7a"/></g>
-   <g transform="translate(520 60)"><rect x="-30" y="-30" width="60" height="60" rx="14" fill="#fff" opacity=".95"/><rect x="-7" y="-20" width="14" height="40" rx="3" fill="#ff7a59"/><rect x="-20" y="-7" width="40" height="14" rx="3" fill="#ff7a59"/></g>
-   ${person(165,222,1.02,{skin:'#c98a5f',hair:'#2b211c',hs:'short',top:'#1a9fb8',legs:'#2a3a6a',coat:true,clip:true})}
-   <g transform="translate(214 26)"><g class="hfloat"><path d="M0 12 Q0 0 12 0 H96 Q108 0 108 12 V60 Q108 72 96 72 H34 L18 88 L22 72 H12 Q0 72 0 60Z" fill="#fff"/><g transform="translate(16 -2) scale(.95)"><g class="hpulse">${ICON.brain.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></g></g></g>
-   ${person(338,222,.98,{skin:'#a8704a',hs:'hijab',scarf:'#2fae7a',top:'#ffc93c',legs:'#34406b'})}
-   ${person(410,222,.96,{skin:'#d9a27a',hs:'grey',top:'#ff7a59',legs:'#5a6488',glasses:true,cane:true})}
+   <rect width="590" height="240" fill="#eaf2ff"/>
+   <rect y="150" width="590" height="64" fill="#d9e6fb"/><rect y="148" width="590" height="4" fill="#c4d6f5"/>
+   <rect y="214" width="590" height="26" fill="#b9cdf1"/>
+   <path d="M0 214 H590" stroke="#a9bfe9" stroke-width="2"/><path d="M60 214 L40 240 M150 214 L140 240 M240 214 L238 240 M330 214 L334 240 M420 214 L432 240 M510 214 L528 240" stroke="#a9bfe9" stroke-width="1.5"/>
+   <g transform="translate(258 116)"><rect width="76" height="30" rx="5" fill="#25324f"/><rect x="4" y="4" width="68" height="22" rx="3" fill="#0f1b33"/><path d="M8 16 H24 L28 9 L33 22 L38 12 L42 16 H68" stroke="#3ee08f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g transform="translate(250 166)"><rect x="0" y="16" width="92" height="12" rx="4" fill="#ffffff" stroke="#c4d6f5" stroke-width="2"/><rect x="4" y="8" width="26" height="10" rx="5" fill="#cfe0ff"/><rect x="30" y="10" width="62" height="8" rx="3" fill="#8fd3a8"/><path d="M8 28 V48 M84 28 V48" stroke="#9aa9c9" stroke-width="4" stroke-linecap="round"/></g>
+   <g transform="translate(236 120)"><path d="M0 0 V94 M-10 94 H10" stroke="#9aa9c9" stroke-width="3" stroke-linecap="round"/><path d="M-9 0 H9" stroke="#9aa9c9" stroke-width="3" stroke-linecap="round"/><rect x="-7" y="2" width="14" height="20" rx="4" fill="#d8ecff" stroke="#9cc3ee" stroke-width="1.5"/></g>
+   <g transform="translate(8 8)"><path d="M0 0 H70" stroke="#9aa9c9" stroke-width="3"/><path d="M4 2 q6 60 0 140 h22 q-6 -80 0 -140 Z M26 2 q6 60 0 140 h22 q-6 -80 0 -140 Z" fill="#9fd8cf"/></g>
+   <g transform="translate(362 16)"><rect width="104" height="92" rx="8" fill="#ffffff"/><rect x="6" y="6" width="92" height="80" rx="4" fill="#bfe3ff"/><circle cx="24" cy="24" r="9" fill="#ffc93c"/><path d="M6 70 Q30 50 54 62 T98 56 V86 H6Z" fill="#8fd3a8"/><path d="M52 6 V86 M6 46 H98" stroke="#ffffff" stroke-width="5"/></g>
+   <g transform="translate(118 18)"><rect width="46" height="58" rx="6" fill="#ffffff" stroke="#c4d6f5" stroke-width="2"/><rect x="18" y="7" width="10" height="28" rx="2.5" fill="#e5484d"/><rect x="9" y="16" width="28" height="10" rx="2.5" fill="#e5484d"/><text x="23" y="51" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="10" fill="#2f6fdc">CLINIC</text></g>
+   <g transform="translate(62 70)"><circle r="19" fill="#ffffff" stroke="#c4d6f5" stroke-width="4"/><path d="M0 0 V-11 M0 0 H8" stroke="#2f6fdc" stroke-width="3" stroke-linecap="round"/></g>
+   <g transform="translate(530 214)"><rect x="-16" y="-34" width="32" height="34" rx="4" fill="#ff7a59"/><ellipse cx="-12" cy="-58" rx="9" ry="22" fill="#2fae7a" transform="rotate(-20 -12 -58)"/><ellipse cx="10" cy="-62" rx="9" ry="24" fill="#3cc28c" transform="rotate(18 10 -62)"/><ellipse cx="0" cy="-70" rx="8" ry="22" fill="#2fae7a"/></g>
+   <g class="walkL"><g class="bob"><g class="hsway">${person(190,222,1.02,{skin:'#f3cfb3',hair:'#6b4a2e',hs:'short',top:'#1a9fb8',legs:'#2a3a6a',coat:true,clip:true})}</g></g></g>
+   <g transform="translate(234 22)"><g class="popin"><g class="hfloat"><path d="M0 12 Q0 0 12 0 H96 Q108 0 108 12 V60 Q108 72 96 72 H34 L18 88 L22 72 H12 Q0 72 0 60Z" fill="#fff" stroke="#c4d6f5" stroke-width="2"/><g transform="translate(16 -2) scale(.95)"><g class="hpulse">${ICON.brain.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></g></g></g></g>
+   <g class="walkR"><g class="bob">${person(372,222,.98,{skin:'#f6d5bd',hair:'#c99a4e',hs:'long',top:'#ffc93c',legs:'#34406b'})}
+   ${person(436,222,.96,{skin:'#efc8ac',hs:'grey',top:'#ff7a59',legs:'#5a6488',glasses:true,cane:true})}</g></g>
   </svg>`;
 }
 const sel=(id,list,val)=>`<select id="${id}">${['',...list].map(o=>`<option${val===o?' selected':''} value="${esc(o)}">${o||'Choose'}</option>`).join('')}</select>`;
