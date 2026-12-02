@@ -109,6 +109,22 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
 .secure{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--leaf) 10%,var(--card));border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;margin:6px 0 4px}
 .secure svg{flex:none;margin-top:2px}
 .btn[disabled]{opacity:.7;cursor:wait}
+.price-tag{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--sun) 28%,var(--card));border:2px dashed var(--sun);border-radius:16px;padding:10px 14px;margin:0 0 16px}
+.price-tag b{font-family:Fredoka,sans-serif;font-size:30px;line-height:1;color:var(--ink)}
+.price-tag span{font-weight:800;color:var(--ink)}
+.peek{margin-top:22px;text-align:left}
+.peek-t{font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.peek-t span{font-size:12px;font-weight:800;color:var(--soft);border:1.5px solid var(--line);border-radius:99px;padding:1px 8px}
+.peek-c{border:2px solid #2fae7a;border-radius:20px;padding:14px;background:color-mix(in srgb,#2fae7a 8%,var(--card))}
+.peek-c .rh{margin-bottom:4px}
+.peek-c .rb{font-size:19px;margin:0}
+.peek-c .rt{margin:0}
+.peek-l{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;font-weight:700;font-size:15px}
+.peek-l li{display:flex;align-items:center;gap:10px}
+.hpulse{transform-box:fill-box;transform-origin:center;animation:beat 1.8s ease-in-out infinite}
+.hfloat{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.hpulse,.hfloat{animation:none}}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;padding:12px 8px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid var(--c)}
 .tile .ico{margin:0;width:44px;height:44px}
 .tile b{font-size:17px}
@@ -295,7 +311,7 @@ function scene(){
    <g transform="translate(80 214)"><rect x="-16" y="-34" width="32" height="34" rx="4" fill="#ff7a59"/><ellipse cx="-12" cy="-58" rx="9" ry="22" fill="#2fae7a" transform="rotate(-20 -12 -58)"/><ellipse cx="10" cy="-62" rx="9" ry="24" fill="#3cc28c" transform="rotate(18 10 -62)"/><ellipse cx="0" cy="-70" rx="8" ry="22" fill="#2fae7a"/></g>
    <g transform="translate(520 60)"><rect x="-30" y="-30" width="60" height="60" rx="14" fill="#fff" opacity=".95"/><rect x="-7" y="-20" width="14" height="40" rx="3" fill="#ff7a59"/><rect x="-20" y="-7" width="40" height="14" rx="3" fill="#ff7a59"/></g>
    ${person(165,222,1.02,{skin:'#c98a5f',hair:'#2b211c',hs:'short',top:'#1a9fb8',legs:'#2a3a6a',coat:true,clip:true})}
-   <g transform="translate(214 26)"><path d="M0 12 Q0 0 12 0 H96 Q108 0 108 12 V60 Q108 72 96 72 H34 L18 88 L22 72 H12 Q0 72 0 60Z" fill="#fff"/><g transform="translate(16 -2) scale(.95)">${ICON.brain.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></g>
+   <g transform="translate(214 26)"><g class="hfloat"><path d="M0 12 Q0 0 12 0 H96 Q108 0 108 12 V60 Q108 72 96 72 H34 L18 88 L22 72 H12 Q0 72 0 60Z" fill="#fff"/><g transform="translate(16 -2) scale(.95)"><g class="hpulse">${ICON.brain.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></g></g></g>
    ${person(338,222,.98,{skin:'#a8704a',hs:'hijab',scarf:'#2fae7a',top:'#ffc93c',legs:'#34406b'})}
    ${person(410,222,.96,{skin:'#d9a27a',hs:'grey',top:'#ff7a59',legs:'#5a6488',glasses:true,cane:true})}
   </svg>`;
@@ -308,8 +324,14 @@ function views(){
    <h1>Can you spare $1 for your mind?</h1>
    <p>A quick memory and focus check, covering early memory changes and adult ADHD. A doctor reviews every answer and sends you advice.</p>
    <div class="chips"><span class="chip">25 questions</span><span class="chip">2 minutes</span><span class="chip">Doctor reviewed</span></div>
+   <div class="price-tag"><b>$1</b><span>Less than a cup of tea</span></div>
    <button class="btn" data-go="next">Start the check</button>
-   <p class="note">This is a screening, not a diagnosis.</p></div></div>`,
+   <p class="note">This is a screening, not a diagnosis.</p>
+   <div class="peek"><p class="peek-t">What you'll get <span>Example</span></p>
+    <div class="peek-c"><div class="rh"><span class="ico">${ICON.brain}</span><div><p class="rt">Memory check</p><p class="rb">Within the normal range</p></div></div>
+     <div class="meter"><div class="segs"><div class="seg" style="flex:2;background:#2fae7a"><span>Normal</span></div><div class="seg" style="flex:7;background:#ff7a59"><span>Needs assessment</span></div></div><div class="pin" style="left:12.5%"><b>1</b></div></div><div class="scale"><span>0</span><span>Cut-off 2</span><span>8</span></div>
+     <ul class="peek-l"><li><span class="sd"></span>Your score and what it means</li><li><span class="sd"></span>Areas that stood out</li><li><span class="sd"></span>Next steps, emailed to you</li></ul></div></div>
+   </div></div>`,
  ()=>`<div class="card">${banner('#ffc93c','two')}<div class="in">
    <h2>Who is this check for?</h2><p class="hint">Family members often notice memory changes first.</p>
    <div class="opts">${[['self','For myself','I am answering about me'],['family','For a family member','Parent, spouse or relative']].map(([v,t,s])=>`<button class="opt${st.who===v?' on':''}" data-who="${v}"><span class="dot"></span><span>${t}<small>${s}</small></span><span class="ico">${ICON[v==='self'?'one':'two']}</span></button>`).join('')}</div>
