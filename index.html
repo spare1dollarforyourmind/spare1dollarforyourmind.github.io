@@ -105,6 +105,10 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
 .nx{display:flex;align-items:center;gap:12px;padding:6px 0;font-weight:700}
 .nx .ico{margin:0;width:44px;height:44px}
 .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
+.ppbox{min-height:120px;margin:10px 0 4px}
+.secure{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--leaf) 10%,var(--card));border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;margin:6px 0 4px}
+.secure svg{flex:none;margin-top:2px}
+.btn[disabled]{opacity:.7;cursor:wait}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;padding:12px 8px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid var(--c)}
 .tile .ico{margin:0;width:44px;height:44px}
 .tile b{font-size:17px}
@@ -220,9 +224,9 @@ const C=(n,p,pay)=>({n,p,pay});
    Local wallets (JazzCash, Easypaisa, UPI, bKash...): use the hosted payment link from your merchant account or gateway.
    "*" applies to every country; a country name overrides it. Leave '' for methods you have not connected. */
 const PAY_LINKS={
- '*':{'Card':'https://revolut.me/shoaibct4f','Apple Pay':'https://revolut.me/shoaibct4f','Google Pay':'','PayPal':''},
- 'Pakistan':{'JazzCash':'','Easypaisa':'','Card':'https://revolut.me/shoaibct4f'},
- 'India':{'UPI':'','Paytm':'','Card':'https://revolut.me/shoaibct4f'}
+ '*':{'Card':'','Apple Pay':'','Google Pay':'','PayPal':''},
+ 'Pakistan':{'JazzCash':'','Easypaisa':'','Card':''},
+ 'India':{'UPI':'','Paytm':'','Card':''}
 };
 const payLink=(c,m)=>{let L=(PAY_LINKS[c.n]||{})[m]||PAY_LINKS['*'][m]||'';if(!L)return '';
   try{const u=new URL(L);if(u.protocol!=='https:')return '';if(u.hostname==='revolut.me')return u.toString();if(u.hostname.endsWith('stripe.com')){u.searchParams.set('client_reference_id',st.ref);if(st.email)u.searchParams.set('prefilled_email',st.email)}else u.searchParams.set('ref',st.ref);return u.toString()}catch(e){return ''}};
@@ -235,7 +239,7 @@ const COUNTRIES={
 };
 const ALL=Object.values(COUNTRIES).flat();
 const cty=()=>ALL.find(c=>c.n===st.country)||ALL[ALL.length-1];
-const blank=()=>({step:0,who:'',test:'',name:'',age:'',sex:'',country:'',rel:'',a:{},email:'',email2:'',c1:false,c2:false,c3:false,pay:'',paid:false,ref:''});
+const blank=()=>({verified:false,payErr:'',payId:'',step:0,who:'',test:'',name:'',age:'',sex:'',country:'',rel:'',a:{},email:'',email2:'',c1:false,c2:false,c3:false,pay:'',paid:false,ref:''});
 let st=blank();
 const app=document.getElementById('app'),fill=document.getElementById('fill'),count=document.getElementById('count'),back=document.getElementById('back');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -349,22 +353,17 @@ function views(){
    <label class="check"><input type="checkbox" id="c2"${st.c2?' checked':''}><span>I agree that the doctor may store and review these answers to give advice.</span></label>
    <label class="check"><input type="checkbox" id="c3"${st.c3?' checked':''}><span>I may be contacted by email about the result.</span></label>
    <p class="err" id="err"></p><div style="height:6px"></div><button class="btn" data-go="next">Continue to payment</button></div></div>`,
- ()=>{const c=cty();return `<div class="card">${banner('#ffc93c',c.p.startsWith('Rs')?'pay':c.p.startsWith('$')?'payD':'payG')}<div class="in">
+ ()=>{const c=cty();return `<div class="card">${banner('#ffc93c','payD')}<div class="in">
    <h2>Doctor review fee</h2>
-   <div class="price"><span>${st.test==='both'?'Memory and focus review':SETS[st.test]?.name+' review'}<br><small class="hint">${esc(c.n)}</small></span><b>${c.p}</b></div>${c.p==='$1'?'<p class="hint" style="margin-top:-8px">Charged in US dollars. Your card converts it to your own currency automatically.</p>':''}
-   ${(()=>{const L=payLink(c,st.pay),ok=Object.values(PAY_LINKS).some(o=>Object.values(o).some(Boolean));
-     return ok?'':'<div class="demo">Payment links are not set up yet, so this works as a demo. Prices are samples.</div>'})()}
-   <p class="f">Pay with</p>
-   <div class="pays">${c.pay.map(p=>`<button class="pay${st.pay===p?' on':''}" data-pay="${p}">${p}</button>`).join('')}</div>
-   ${(()=>{if(!st.pay)return '<p class="err" id="err"></p>';const L=payLink(c,st.pay);
-     if(!L)return `<p class="hint">${esc(st.pay)} is coming soon. Please choose another way to pay for now.</p><p class="err" id="err"></p>`;
-     return `<a class="btn sun" id="paylink" href="${esc(L)}" target="_blank" rel="noopener" style="text-decoration:none">Pay ${c.p} with ${esc(st.pay)}</a>
-     ${/revolut\.me/.test(L)?`<div class="demo" style="margin-top:12px">On the payment page, enter <b>${c.p}</b> and write <b>${st.ref}</b> in the note, so the doctor can match your payment.</div>`:`<p class="hint" style="margin-top:12px">Payment opens in a new page. Your reference <b>${st.ref}</b> is attached so the doctor can match it.</p>`}
-     <label class="check"><input type="checkbox" id="paid"${st.paid?' checked':''}><span>I have completed the payment.</span></label>
-     <p class="err" id="err"></p><button class="btn" data-go="next">Submit my answers</button>`})()}
+   <div class="price"><span>${st.test==='both'?'Memory and focus review':SETS[st.test]?.name+' review'}<br><small class="hint">${esc(c.n)}</small></span><b>$1</b></div>
+   <p class="hint" style="margin-top:-8px">A one-off payment of 1 US dollar. Checkout may show it in your own currency.</p>
+   <div class="secure"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#2fae7a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2fae7a" stroke-width="2.5"/></svg><span>Pay securely with PayPal or a debit or credit card. Your results open as soon as the payment is confirmed.</span></div>
+   <p class="err" id="err">${esc(st.payErr||'')}</p>
+   <div id="ppbox" class="ppbox"><p class="hint">Loading secure payment buttons…</p></div>
+   <p class="note">Payments are processed securely by PayPal. You can pay with a card without a PayPal account. Card details never reach this website.</p>
    </div></div>`},
- ()=>{const R=results(Q),who=st.who==='family'?esc(st.name.split(' ')[0]||'their'):'',poss=st.who==='family'?`${who}'s`:'Your',
-   data={ref:st.ref,for:st.who,check:st.test,name:st.name,age:st.age,sex:st.sex,country:st.country,relation:st.rel||undefined,summary:Object.fromEntries(Object.entries(R).map(([k,r])=>[k,{score:r.score,band:r.band}])),answers:Q.map(x=>x.id+'. '+((x.k==='mem'?CH:FR).find(a=>a.v===st.a[x.id])||{t:'Not answered'}).t),email:st.email,payment:st.pay,payment_confirmed_by_user:st.paid};
+ ()=>{if(!st.verified)return `<div class="card"><div class="in done"><h2>Payment needed</h2><p>Your results open after the $1 payment is confirmed.</p><button class="btn" data-topay="1">Go to payment</button></div></div>`;const R=results(Q),who=st.who==='family'?esc(st.name.split(' ')[0]||'their'):'',poss=st.who==='family'?`${who}'s`:'Your',
+   data={ref:st.ref,for:st.who,check:st.test,name:st.name,age:st.age,sex:st.sex,country:st.country,relation:st.rel||undefined,summary:Object.fromEntries(Object.entries(R).map(([k,r])=>[k,{score:r.score,band:r.band}])),answers:Q.map(x=>x.id+'. '+((x.k==='mem'?CH:FR).find(a=>a.v===st.a[x.id])||{t:'Not answered'}).t),email:st.email,payment:'PayPal',paypal_capture_id:st.payId};
    const meter=r=>{const pos=Math.min(100,Math.max(0,(r.n/r.max)*100)),seg=r.zones.map(([a,b,c,l])=>`<div class="seg" style="flex:${b-a+1};background:${c}"><span>${l}</span></div>`).join('');
      return `<div class="meter"><div class="segs">${seg}</div><div class="pin" style="left:${pos}%"><b>${r.n}</b></div></div><div class="scale"><span>0</span><span>Cut-off ${r.cut}</span><span>${r.max}</span></div>`};
    const ans=it=>it.k==='mem'?`<span class="pill" style="--c:${it.v==='yes'?'#ff7a59':it.v==='no'?'#2fae7a':'#8a93b5'}">${it.v==='yes'?'Changed':it.v==='no'?'No change':'Not sure'}</span>`
@@ -435,8 +434,41 @@ function check(){
   if(s===2&&!st.test)return'Please choose a check.';
   if(s===3){if(!st.name)return'Please enter a name.';const a=+st.age;if(!a||a<18||a>120)return'Please enter an age between 18 and 120.';if(!st.country)return'Please choose a country.';if(st.who==='family'&&!st.rel)return'Please choose your relationship.'}
   if(s===CT){if(!/^\S+@\S+\.\S+$/.test(st.email))return'Please enter the email where results should go.';if(st.email.toLowerCase()!==st.email2.toLowerCase())return'The two email addresses do not match.';if(!st.c1||!st.c2)return'Please tick the first two boxes to continue.'}
-  if(s===CT+1){if(!st.pay)return'Please choose a payment method.';if(!payLink(cty(),st.pay))return'Please choose another way to pay.';if(!st.paid)return'Please complete the payment and tick the box.'}
+  if(s===CT+1&&!st.verified)return'Please complete the $1 payment to see the results.';
   return'';
+}
+/* PAYPAL SETUP: paste your PayPal REST app Client ID between the quotes.
+   Use the Sandbox Client ID for testing, then replace it with the Live Client ID to take real payments.
+   The Client ID is public and safe to put here. Never put your PayPal Secret in this file. */
+const PAYPAL_CLIENT_ID='AXxveI5zy51DRFb99WTc-J-B1K0SvE_75ms1pr2w2EIlQr6H5nO4c-5BrtKmWxorhec4s_HsQyuhKBfY';
+let ppLoading=null;
+function setErr(m){st.payErr=m;const e=document.getElementById('err');if(e)e.textContent=m}
+function loadPP(){
+  if(window.paypal)return Promise.resolve();
+  if(ppLoading)return ppLoading;
+  ppLoading=new Promise((res,rej)=>{const s=document.createElement('script');
+    s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&currency=USD&intent=capture&components=buttons';
+    s.onload=res;s.onerror=()=>{ppLoading=null;rej(new Error('load'))};document.head.appendChild(s)});
+  return ppLoading;
+}
+function unlock(id){st.verified=true;st.payId=id;V=views();st.step=V.length-1;st.loading=true;render();setTimeout(()=>{st.loading=false;render()},2000)}
+function mountPP(){
+  const box=document.getElementById('ppbox');if(!box||box.dataset.on)return;box.dataset.on='1';
+  if(!PAYPAL_CLIENT_ID){box.innerHTML='<p class="hint">Payments are being set up. Please check back soon.</p>';return}
+  loadPP().then(()=>{
+    const el=document.getElementById('ppbox');if(!el||!window.paypal)return;el.innerHTML='';
+    window.paypal.Buttons({
+      style:{layout:'vertical',shape:'pill',label:'pay',height:48},
+      createOrder:(d,a)=>{setErr('');return a.order.create({intent:'CAPTURE',purchase_units:[{amount:{currency_code:'USD',value:'1.00'},description:'The $1 Mind Check',custom_id:st.ref,invoice_id:st.ref+'-'+Date.now()}],application_context:{shipping_preference:'NO_SHIPPING',brand_name:'Spare $1 for Your Mind'}})},
+      onApprove:(d,a)=>a.order.capture().then(o=>{
+        const pu=(o.purchase_units||[])[0]||{},cap=((pu.payments||{}).captures||[])[0];
+        if(o.status==='COMPLETED'&&cap&&cap.status==='COMPLETED'&&cap.amount&&cap.amount.value==='1.00'&&cap.amount.currency_code==='USD')unlock(cap.id);
+        else setErr('Your payment is still being processed. If money was taken, email us with your reference '+st.ref+'.');
+      }).catch(()=>setErr('We could not complete the payment. Please try again.')),
+      onCancel:()=>setErr('Payment was cancelled. You can try again whenever you are ready.'),
+      onError:()=>setErr('Something went wrong with the payment. Please try again, or use a different card.')
+    }).render('#ppbox').catch(()=>{const e=document.getElementById('ppbox');if(e)e.innerHTML='<p class="err">The payment buttons could not load. Please refresh the page.</p>'});
+  }).catch(()=>{const e=document.getElementById('ppbox');if(e)e.innerHTML='<p class="err">The payment buttons could not load. Check your connection and refresh the page.</p>'});
 }
 function loader(){
   const steps=st.test!=='foc'?['Scoring memory answers']:[];if(st.test!=='mem')steps.push('Scoring attention answers');steps.push('Comparing with screening cut-offs','Preparing your results');
@@ -449,6 +481,7 @@ function render(){
   V=views();
   if(st.step>V.length-1)st.step=V.length-1;
   app.innerHTML=`<div class="step">${st.loading&&st.step===V.length-1?loader():V[st.step]()}</div>`;
+  if(st.step===V.length-2&&!st.verified)mountPP();
   const s=st.step,last=V.length-1;
   fill.style.width=(s/last*100)+'%';
   count.textContent=s===0||s===last?'':`Step ${s} of ${last-1}`;
@@ -458,15 +491,17 @@ function render(){
 function go(d){
   save();
   if(d==='reset'){st=blank();return render()}
+  if(st.step===V.length-2&&!st.verified)return;
   const e=check();if(e){const el=document.getElementById('err');if(el)el.textContent=e;return}
   st.step=Math.min(st.step+1,V.length-1);
   if(st.step===V.length-1){st.loading=true;setTimeout(()=>{st.loading=false;render()},2000)}
-  if(st.step===V.length-2&&!st.ref)st.ref='MC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  if(st.step===V.length-2){st.payErr='';if(!st.ref)st.ref='MC-'+Math.random().toString(36).slice(2,8).toUpperCase()}
   render();
 }
 app.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.go)return go(b.dataset.go);
+  if(b.dataset.topay){V=views();st.step=V.length-2;return render()}
   if(b.dataset.copy){const R=results(qlist()),t=[`Memory and focus check, ref ${st.ref}`,...Object.entries(R).map(([k,r])=>`${k==='memory'?'Memory (AD8 format)':'Attention and focus (ASRS v1.1 format)'}: ${r.band}, ${r.score}.\n${r.meaning}\nAreas that stood out: ${r.items.filter(i=>i.hit).map(i=>i.label).join(', ')||'none'}`),'Screening only, not a diagnosis.'].join('\n');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}return}
   if(b.dataset.who){st.who=b.dataset.who;render();setTimeout(()=>go('next'),220);return}
   if(b.dataset.test){st.test=b.dataset.test;render();setTimeout(()=>go('next'),220);return}
@@ -476,9 +511,7 @@ app.addEventListener('click',ev=>{
 app.addEventListener('change',ev=>{if(ev.target.id==='country'){st.country=ev.target.value;st.pay='';st.paid=false}});
 app.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type!=='checkbox'){ev.preventDefault();go('next')}});
 back.addEventListener('click',()=>{save();if(st.step>0){st.step--;render()}});
-window.claude?.hot?.snapshot?.(()=>st);
-const start=d=>{if(d&&typeof d.step==='number')st={...blank(),...d,loading:false};render()};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+render();
 }
 </script>
 </body>
