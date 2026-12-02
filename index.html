@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Spare $1 for Your Mind?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you spare $1 for your mind?">
+<meta property="og:description" content="A doctor-reviewed memory and focus check: early memory changes and adult ADHD in 25 questions.">
+<meta property="og:url" content="https://spare1dollarforyourmind.github.io/">
+<meta property="og:image" content="https://spare1dollarforyourmind.github.io/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://spare1dollarforyourmind.github.io/thumb.png">
+<link rel="canonical" href="https://spare1dollarforyourmind.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fdc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%232f6fdc'/%3E%3Cpath d='M40 16 C29 9 15 16 18 29 C10 33 10 47 19 51 C18 62 31 67 40 61 Z' fill='%23ffb3c7'/%3E%3Cpath d='M40 16 C51 9 65 16 62 29 C70 33 70 47 61 51 C62 62 49 67 40 61 Z' fill='%23ff98b4'/%3E%3C/svg%3E">
+<meta name="description" content="Can you spare $1 for your mind? A doctor-reviewed memory and focus check: early memory changes and adult ADHD in 25 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and gentle: older adults, worried families and adults checking focus; big friendly type
+   IDEA a pressed forget-me-not bouquet card, each step a coloured petal card
+   PICTURE drawn forget-me-not cluster on the welcome card; colour band on every question card
+   COLOUR white ground, forget-me-not blue #2f6fdc, sunflower yellow #ffc93c, coral #ff7a59, leaf #2fae7a, violet #8a5cf6 for focus
+   TYPE Fredoka 600 titles + Nunito body
+   LAYOUT one calm column max 560px, sticky progress at top, big buttons at thumb height */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0f1630);--card:light-dark(#ffffff,#18224a);--ink:light-dark(#172042,#eef2ff);--soft:light-dark(#5a6488,#aab4dc);--line:light-dark(#dfe5f5,#2b3766);--blue:#2f6fdc;--blue2:light-dark(#e6eeff,#22306a);--sun:#ffc93c;--coral:#ff7a59;--leaf:#2fae7a;--vio:#8a5cf6;--err:#d8342b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,42px)}
+h2{font-size:clamp(24px,6vw,30px)}
+p{margin:0 0 14px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 10px}
+.bar{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.back[hidden]{visibility:hidden;display:grid}
+.track{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--leaf));transition:width .35s}
+.count{flex:none;font-weight:800;font-size:14px;color:var(--soft);white-space:nowrap}
+main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
+.card{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 28px -18px rgba(23,32,66,.35)}
+.band{height:14px;background:var(--blue)}
+.in{padding:22px 20px 24px}
+.hero{background:var(--blue);position:relative;height:240px}
+.ban{height:88px;position:relative;overflow:hidden}
+.ban svg{position:absolute;inset:0;width:100%;height:100%}
+.ico{flex:none;width:52px;height:52px;margin-left:auto}
+.ico svg{width:100%;height:100%}
+.art{width:120px;height:120px;margin:0 auto 10px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.chip{background:var(--blue2);color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--blue);color:#fff;font:800 18px Nunito,sans-serif;cursor:pointer;padding:12px 18px;box-shadow:0 4px 0 #1d4fae}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4fae}
+.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #d9a210}
+.ghost{background:none;border:0;color:var(--blue);font:700 16px Nunito,sans-serif;padding:12px;min-height:44px;cursor:pointer;width:100%}
+.opts{display:grid;gap:12px;margin-top:8px}
+.opts.five{gap:9px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:700 18px Nunito,sans-serif;text-align:left;cursor:pointer}
+.five .opt{min-height:54px;padding:8px 16px}
+.opt .dot{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center}
+.opt.on{border-color:var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 12%,var(--card))}
+.opt.on .dot{border-color:var(--c,var(--blue));background:var(--c,var(--blue))}
+.opt.on .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.opt small{display:block;font-weight:600;font-size:14px;color:var(--soft)}
+.opt .n{margin-left:auto;align-self:center;flex:none;font-weight:800;font-size:14px;color:var(--soft);white-space:nowrap}
+label.f,p.f{display:block;font-weight:800;margin:16px 0 6px}
+input[type=text],input[type=tel],input[type=email],input[type=number],select{width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 17px Nunito,sans-serif;padding:10px 14px}
+input:focus,select:focus,.opt:focus-visible,.btn:focus-visible,.back:focus-visible,.pay:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-weight:600;cursor:pointer}
+.check input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--blue)}
+.err{color:var(--err);font-weight:800;font-size:15px;margin:10px 0 0;min-height:1em}
+.qnum{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:4px 12px;margin-bottom:12px;color:#fff}
+.hint{color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft);text-align:center;margin:16px 0 0}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:8px 0 16px}
+.pay{min-height:58px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+.pay.on{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--card))}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);padding:14px 0;margin:6px 0 16px;font-weight:800}
+.price b{font-family:Fredoka,sans-serif;font-size:30px;white-space:nowrap}
+.demo{background:color-mix(in srgb,var(--sun) 30%,var(--card));border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+.done{text-align:center}
+.tick{width:96px;height:96px;margin:4px auto 14px;border-radius:50%;background:var(--leaf);display:grid;place-items:center}
+.ref{font-family:Fredoka,sans-serif;font-size:24px;background:var(--blue2);border-radius:14px;padding:10px;margin:10px 0 18px;white-space:nowrap}
+.rhero{max-width:320px;margin:0 auto 6px}
+.rhero svg{width:100%;height:auto;display:block}
+.rh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rh .ico{margin:0;width:56px;height:56px;background:var(--card);border-radius:16px;padding:6px}
+.meter{position:relative;margin:26px 0 4px}
+.segs{display:flex;gap:3px;height:26px;border-radius:99px;overflow:hidden}
+.seg{display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden}
+.seg span{padding:0 4px;overflow:hidden;text-overflow:ellipsis}
+.pin{position:absolute;top:-26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.pin b{background:var(--ink);color:var(--card);font-size:13px;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.pin::after{content:"";width:0;height:0;border:6px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+.scale{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:10px}
+.next{text-align:left;background:var(--blue2);border-radius:20px;padding:16px;margin:6px 0 16px}
+h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0 0 8px}
+.nx{display:flex;align-items:center;gap:12px;padding:6px 0;font-weight:700}
+.nx .ico{margin:0;width:44px;height:44px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;padding:12px 8px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid var(--c)}
+.tile .ico{margin:0;width:44px;height:44px}
+.tile b{font-size:17px}
+.tile span:last-child{font-size:14px;font-weight:800;color:var(--c)}
+.lead{font-size:17px;font-weight:700;text-align:left}
+.res h3{margin:18px 0 6px;font-size:18px}
+.ilist{display:grid;gap:6px}
+.ir{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:12px;padding:8px 10px}
+.il{font-weight:700;font-size:15px}
+.ia{display:flex;align-items:center;gap:8px;flex:none}
+.pill{font-size:13px;font-weight:800;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.dots{display:flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%}
+.sub{margin:6px 0 10px}
+.sl{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px;font-size:15px}
+.sl span{color:var(--soft);font-weight:700;white-space:nowrap}
+.sb{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.sb div{height:100%;border-radius:99px;animation:grow 1s ease-out both;transform-origin:left}
+.tips{margin:0;padding-left:20px}.tips li{margin:4px 0}
+.more{margin-top:10px;background:var(--card)}
+@media(max-width:380px){.dots{display:none}}
+.res{border:2px solid var(--c);border-radius:20px;padding:16px;margin:0 0 14px;text-align:left;background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.res p{margin:0 0 6px}
+.rt{font-weight:800;font-size:14px;color:var(--soft)}
+.rb{font-family:Fredoka,sans-serif;font-size:22px;line-height:1.15;color:var(--ink)}
+.rs{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px}
+details{text-align:left;margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{font-weight:800;cursor:pointer;min-height:30px}
+pre{overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.think{width:200px;margin:0 auto 6px}
+.think svg{width:100%;height:auto;display:block}
+.orb{transform-origin:100px 80px;animation:spin 2s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:beat 1s ease-in-out infinite}
+.ecg{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.2s ease-in-out infinite}
+.steps{text-align:left;max-width:300px;margin:10px auto 16px}
+.stp{display:flex;align-items:center;gap:10px;font-weight:700;opacity:0;animation:fadein .35s ease-out forwards}
+.sd{flex:none;width:22px;height:22px;border-radius:50%;background:var(--leaf);position:relative}
+.sd::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;max-width:300px;margin:0 auto}
+.lbar div{height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--leaf));transform-origin:left;animation:grow 2s linear forwards}
+.res{animation:rise .5s ease-out both}
+.res+.res{animation-delay:.25s}
+.pin{animation:slide 1.1s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.07)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes slide{from{left:0}}
+@media(prefers-reduced-motion:reduce){.orb,.pulse,.ecg,.stp,.lbar div,.res,.pin{animation:none;opacity:1;stroke-dashoffset:0}}
+.step{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}.fill{transition:none}}
+@media(max-width:380px){.row{grid-template-columns:minmax(0,1fr)}.in{padding:18px 16px 20px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar">
+  <button class="back" id="back" aria-label="Go back" hidden>&#8592;</button>
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <span class="count" id="count"></span>
+</div></div>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+const COLORS=['#2f6fdc','#ff7a59','#2fae7a','#e0a400','#8a5cf6','#e0457b','#1a9fb8','#f08c00'];
+/* QUESTIONNAIRES follow the structure, answer scales and published scoring of two validated screening tools:
+   Memory  = AD8 dementia screening interview format (8 items, cut-off 2 or more = possible cognitive impairment).
+   Focus   = ASRS v1.1 adult ADHD symptom checklist format (17 of 18 items: one Part B item omitted to keep 25 questions in total; Part A = items 1-6, scored 0-24, 14 or more = screen positive,
+             per the Harvard scoring update of Feb 2024). Item wording below is plain-language prototype wording:
+             replace each line with the official licensed wording before launch, keeping the same order. */
+const MEM=[
+ 'Problems with judgement, such as poor decisions about money or safety?',
+ 'Less interest in hobbies or activities enjoyed before?',
+ 'Repeating the same questions, stories or remarks?',
+ 'Trouble learning to use a new phone, remote or appliance?',
+ 'Forgetting the correct month or year?',
+ 'Trouble handling money, bills or household accounts?',
+ 'Forgetting appointments?',
+ 'Day-to-day problems with thinking or memory?'
+];
+const FOC=[
+ 'Leaving the last details of a task undone once the hard part is over?',
+ 'Struggling to get things in order for a task that needs organising?',
+ 'Forgetting appointments or things you have committed to?',
+ 'Putting off starting a task that needs a lot of thinking?',
+ 'Fidgeting with hands or feet when sitting for a long time?',
+ 'Feeling over-active, as if you cannot switch off?',
+ 'Making slips when work is boring or difficult?',
+ 'Losing focus during boring or repetitive work?',
+ 'Struggling to follow what someone says, even face to face?',
+ 'Misplacing things at home or at work?',
+ 'Being distracted by noise or activity around you?',
+ 'Getting up when you are expected to stay seated?',
+ 'Feeling restless or fidgety inside?',
+ 'Finding it hard to unwind in your free time?',
+ 'Finishing other people\'s sentences for them?',
+ 'Finding it hard to wait your turn?',
+ 'Interrupting people when they are busy?'
+];
+const MEML=['Judgement and decisions','Interest in activities','Repeating questions or stories','Learning new gadgets','Knowing the month or year','Handling money and bills','Remembering appointments','Everyday thinking and memory'];
+const FOCL=['Finishing the last details','Organising tasks','Remembering appointments','Starting tasks that need thought','Fidgeting when seated','Feeling over-active','Careless slips','Focus on dull work','Following conversations','Misplacing things','Being distracted','Staying seated','Inner restlessness','Unwinding and relaxing','Finishing others\' sentences','Waiting your turn','Interrupting others'];
+const FOCD='IIIIHHIIIIIHHHHHH';
+// ASRS shaded-box thresholds: 2 = Sometimes or more, 3 = Often or more
+const SH=[2,2,2,3,3,3,3,3,2,3,3,2,3,3,2,3,2];
+const SETS={mem:{name:'Memory',items:MEM,lead:w=>`Because of memory or thinking problems, ${w.fam?`has ${w.n}`:'have you'} noticed a change in…`},foc:{name:'Attention & focus',items:FOC,lead:w=>`Over the past 6 months, how often ${w.fam?`has ${w.n} been`:'have you been'}…`}};
+const CH=[{v:'yes',t:'Yes, a change',s:'Noticed in the last several years',c:'#ff7a59'},{v:'no',t:'No, no change',s:'Same as before',c:'#2fae7a'},{v:'dk',t:"Don't know",s:'Not sure or not applicable',c:'#8a93b5'}];
+const FR=[{v:0,t:'Never',c:'#2fae7a'},{v:1,t:'Rarely',c:'#1a9fb8'},{v:2,t:'Sometimes',c:'#e0a400'},{v:3,t:'Often',c:'#f08c00'},{v:4,t:'Very often',c:'#e0457b'}];
+// Country, sample price and local payment options
+const C=(n,p,pay)=>({n,p,pay});
+/* PAYMENT LINKS: paste a hosted payment link for each method.
+   Card / Apple Pay / Google Pay / PayPal: a Stripe Payment Link (https://buy.stripe.com/...) handles all of these in one link.
+   Local wallets (JazzCash, Easypaisa, UPI, bKash...): use the hosted payment link from your merchant account or gateway.
+   "*" applies to every country; a country name overrides it. Leave '' for methods you have not connected. */
+const PAY_LINKS={
+ '*':{'Card':'https://revolut.me/shoaibct4f','Apple Pay':'https://revolut.me/shoaibct4f','Google Pay':'','PayPal':''},
+ 'Pakistan':{'JazzCash':'','Easypaisa':'','Card':'https://revolut.me/shoaibct4f'},
+ 'India':{'UPI':'','Paytm':'','Card':'https://revolut.me/shoaibct4f'}
+};
+const payLink=(c,m)=>{let L=(PAY_LINKS[c.n]||{})[m]||PAY_LINKS['*'][m]||'';if(!L)return '';
+  try{const u=new URL(L);if(u.protocol!=='https:')return '';if(u.hostname==='revolut.me')return u.toString();if(u.hostname.endsWith('stripe.com')){u.searchParams.set('client_reference_id',st.ref);if(st.email)u.searchParams.set('prefilled_email',st.email)}else u.searchParams.set('ref',st.ref);return u.toString()}catch(e){return ''}};
+const CARD=['Card','Apple Pay','Google Pay'];
+const COUNTRIES={
+ 'Asia & Middle East':[C('Pakistan','$1',CARD),C('India','$1',CARD),C('Bangladesh','$1',CARD),C('Sri Lanka','$1',CARD),C('Nepal','$1',CARD),C('Afghanistan','$1',CARD),C('United Arab Emirates','$1',CARD),C('Saudi Arabia','$1',CARD),C('Qatar','$1',CARD),C('Kuwait','$1',CARD),C('Oman','$1',CARD),C('Bahrain','$1',CARD),C('Malaysia','$1',CARD),C('Singapore','$1',CARD),C('Indonesia','$1',CARD),C('Philippines','$1',CARD),C('Thailand','$1',CARD),C('Vietnam','$1',CARD),C('China','$1',CARD),C('Hong Kong','$1',CARD),C('Japan','$1',CARD),C('South Korea','$1',CARD),C('Turkey','$1',CARD)],
+ 'Europe':[C('Albania','$1',CARD),C('Andorra','$1',CARD),C('Austria','$1',CARD),C('Belgium','$1',CARD),C('Bosnia and Herzegovina','$1',CARD),C('Bulgaria','$1',CARD),C('Croatia','$1',CARD),C('Cyprus','$1',CARD),C('Czech Republic','$1',CARD),C('Denmark','$1',CARD),C('Estonia','$1',CARD),C('Finland','$1',CARD),C('France','$1',CARD),C('Germany','$1',CARD),C('Greece','$1',CARD),C('Hungary','$1',CARD),C('Iceland','$1',CARD),C('Ireland','$1',CARD),C('Italy','$1',CARD),C('Kosovo','$1',CARD),C('Latvia','$1',CARD),C('Liechtenstein','$1',CARD),C('Lithuania','$1',CARD),C('Luxembourg','$1',CARD),C('Malta','$1',CARD),C('Moldova','$1',CARD),C('Monaco','$1',CARD),C('Montenegro','$1',CARD),C('Netherlands','$1',CARD),C('North Macedonia','$1',CARD),C('Norway','$1',CARD),C('Poland','$1',CARD),C('Portugal','$1',CARD),C('Romania','$1',CARD),C('San Marino','$1',CARD),C('Serbia','$1',CARD),C('Slovakia','$1',CARD),C('Slovenia','$1',CARD),C('Spain','$1',CARD),C('Sweden','$1',CARD),C('Switzerland','$1',CARD),C('Ukraine','$1',CARD),C('United Kingdom','$1',CARD)],
+ 'Americas & Oceania':[C('United States','$1',CARD),C('Canada','$1',CARD),C('Australia','$1',CARD),C('New Zealand','$1',CARD)],
+ 'Other':[C('Other country','$1',CARD)]
+};
+const ALL=Object.values(COUNTRIES).flat();
+const cty=()=>ALL.find(c=>c.n===st.country)||ALL[ALL.length-1];
+const blank=()=>({step:0,who:'',test:'',name:'',age:'',sex:'',country:'',rel:'',a:{},email:'',email2:'',c1:false,c2:false,c3:false,pay:'',paid:false,ref:''});
+let st=blank();
+const app=document.getElementById('app'),fill=document.getElementById('fill'),count=document.getElementById('count'),back=document.getElementById('back');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const w=()=>({fam:st.who==='family',n:st.name?esc(st.name.split(' ')[0]):'they'});
+const qlist=()=>{const keys=st.test==='both'?['mem','foc']:st.test?[st.test]:[];return keys.flatMap(k=>SETS[k].items.map((q,i)=>({k,i,q,id:k+(i+1),of:SETS[k].items.length})))};
+// Original flat illustrations (people, icons, banners)
+const INK='#2a2f45';
+function person(x,y,sc,o){
+  const sk=o.skin,hair=o.hair||'#2b211c',top=o.top,legs=o.legs||'#34406b',arm=o.coat?'#ffffff':top;
+  let back='',front='';
+  if(o.hs==='long')back=`<path d="M-22 -158 Q-25 -183 0 -181 Q25 -183 22 -158 L25 -126 L-25 -126 Z" fill="${hair}"/>`;
+  if(o.hs==='short'||o.hs==='long')front=`<path d="M-19.5 -157 Q-21 -181 0 -179 Q21 -181 19.5 -157 Q13 -171 0 -169 Q-13 -171 -19.5 -157Z" fill="${hair}"/>`;
+  if(o.hs==='grey')front=`<path d="M-19.5 -154 Q-22 -179 0 -177 Q22 -179 19.5 -154 Q16 -166 9 -169 Q0 -163 -9 -169 Q-16 -166 -19.5 -154Z" fill="#d9dde8"/>`;
+  if(o.hs==='hijab')front=`<path fill-rule="evenodd" fill="${o.scarf}" d="M-24 -152 Q-27 -186 0 -184 Q27 -186 24 -152 Q27 -126 0 -120 Q-27 -126 -24 -152Z M-14 -157 Q-14 -142 0 -139 Q14 -142 14 -157 Q14 -171 0 -171 Q-14 -171 -14 -157Z"/>`;
+  const glasses=o.glasses?`<g fill="none" stroke="${INK}" stroke-width="1.6"><circle cx="-7" cy="-157" r="5"/><circle cx="7" cy="-157" r="5"/><path d="M-2 -157h4"/></g>`:'';
+  const coat=o.coat?`<path d="M-31 -58 Q-34 -122 -16 -128 L-5 -128 L0 -98 L5 -128 L16 -128 Q34 -122 31 -58 Z" fill="#ffffff"/><path d="M14 -128 L16 -128 Q34 -122 31 -58 L20 -58 Z" fill="#dfe6f5"/><path d="M-10 -127 Q-15 -100 0 -95 Q15 -100 10 -127" fill="none" stroke="${INK}" stroke-width="2.6"/><circle cx="0" cy="-91" r="4.5" fill="#9aa3c0"/><rect x="14" y="-112" width="10" height="3" rx="1.5" fill="#ff7a59"/>`:'';
+  const cane=o.cane?`<path d="M34 -68 Q36 -80 44 -78 M34 -68 L40 0" stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"/>`:'';
+  const clip=o.clip?`<g transform="translate(-48 -104) rotate(-8)"><rect width="24" height="32" rx="3" fill="#ffc93c"/><rect x="4" y="6" width="16" height="22" rx="1.5" fill="#fff"/><path d="M7 13h10M7 18h10M7 23h6" stroke="#9aa3c0" stroke-width="1.8"/><rect x="8" y="-2" width="8" height="5" rx="2" fill="${INK}"/></g>`:'';
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+   <ellipse cx="0" cy="1" rx="36" ry="6" fill="#000" opacity=".16"/>
+   <rect x="-15" y="-72" width="12" height="72" rx="6" fill="${legs}"/><rect x="3" y="-72" width="12" height="72" rx="6" fill="${legs}"/>
+   <ellipse cx="-10" cy="-3" rx="10" ry="5" fill="${INK}"/><ellipse cx="10" cy="-3" rx="10" ry="5" fill="${INK}"/>
+   ${back}
+   <path d="M-28 -64 Q-31 -122 -16 -128 L16 -128 Q31 -122 28 -64 Z" fill="${top}"/>
+   <path d="M10 -128 L16 -128 Q31 -122 28 -64 L16 -64 Z" fill="#000" opacity=".09"/>
+   ${coat}
+   <rect x="-39" y="-123" width="12" height="56" rx="6" fill="${arm}"/><rect x="27" y="-123" width="12" height="56" rx="6" fill="${arm}"/>
+   <circle cx="-33" cy="-66" r="6" fill="${sk}"/><circle cx="33" cy="-66" r="6" fill="${sk}"/>
+   ${clip}${cane}
+   <rect x="-6" y="-141" width="12" height="15" fill="${sk}"/>
+   <circle cx="0" cy="-157" r="19" fill="${sk}"/><path d="M8 -172 A19 19 0 0 1 8 -140 A21 21 0 0 0 8 -172Z" fill="#000" opacity=".08"/>
+   <circle cx="-7" cy="-158" r="2" fill="${INK}"/><circle cx="7" cy="-158" r="2" fill="${INK}"/>
+   <path d="M-6 -149 Q0 -144 6 -149" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+   ${front}${glasses}</g>`;
+}
+const ICON={
+ brain:`<svg viewBox="0 0 80 80"><path d="M40 14 C28 6 12 14 15 28 C6 32 6 48 16 52 C15 64 30 70 40 63 Z" fill="#ffb3c7"/><path d="M40 14 C52 6 68 14 65 28 C74 32 74 48 64 52 C65 64 50 70 40 63 Z" fill="#ff98b4"/><path d="M40 16 V62 M22 30 Q30 30 30 40 M18 46 Q28 44 32 52 M58 30 Q50 30 50 40 M62 46 Q52 44 48 52 M30 20 Q34 26 30 30 M50 20 Q46 26 50 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="36" y="62" width="8" height="12" rx="3" fill="#ff98b4"/></svg>`,
+ target:`<svg viewBox="0 0 80 80"><circle cx="38" cy="44" r="30" fill="#ff7a59"/><circle cx="38" cy="44" r="22" fill="#fff"/><circle cx="38" cy="44" r="14" fill="#ff7a59"/><circle cx="38" cy="44" r="6" fill="#fff"/><path d="M38 44 L70 12" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M64 8 L74 6 L72 16 Z M66 14 L76 12" fill="#ffc93c" stroke="#ffc93c" stroke-width="3"/></svg>`,
+ both:`<svg viewBox="0 0 80 80"><g transform="translate(-4 2) scale(.62)"><path d="M40 14 C28 6 12 14 15 28 C6 32 6 48 16 52 C15 64 30 70 40 63 Z" fill="#ffb3c7"/><path d="M40 14 C52 6 68 14 65 28 C74 32 74 48 64 52 C65 64 50 70 40 63 Z" fill="#ff98b4"/></g><g transform="translate(32 30) scale(.6)"><circle cx="38" cy="44" r="30" fill="#ff7a59"/><circle cx="38" cy="44" r="18" fill="#fff"/><circle cx="38" cy="44" r="8" fill="#ff7a59"/></g></svg>`,
+ one:`<svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="13" fill="#c98a5f"/><path d="M27 24 Q26 10 40 11 Q54 10 53 24 Q46 17 40 18 Q34 17 27 24Z" fill="#2b211c"/><path d="M18 74 Q18 44 40 44 Q62 44 62 74Z" fill="#2f6fdc"/></svg>`,
+ two:`<svg viewBox="0 0 80 80"><circle cx="54" cy="30" r="11" fill="#a8704a"/><path d="M42 30 Q40 15 54 16 Q68 15 66 30 Q68 46 54 47 Q40 46 42 30Z M46 29 Q46 39 54 41 Q62 39 62 29 Q62 20 54 20 Q46 20 46 29Z" fill="#2fae7a" fill-rule="evenodd"/><path d="M36 76 Q36 50 54 50 Q72 50 72 76Z" fill="#2fae7a"/><circle cx="26" cy="34" r="11" fill="#d9a27a"/><path d="M15 32 Q14 19 26 20 Q38 19 37 32 Q33 26 26 27 Q19 26 15 32Z" fill="#d9dde8"/><path d="M8 76 Q8 52 26 52 Q44 52 44 76Z" fill="#ff7a59"/></svg>`,
+ mail:`<svg viewBox="0 0 80 80"><rect x="8" y="20" width="64" height="44" rx="6" fill="#fff"/><path d="M8 26 L40 46 L72 26" fill="none" stroke="#ff7a59" stroke-width="4" stroke-linejoin="round"/><circle cx="64" cy="20" r="12" fill="#2fae7a"/><path d="M58 20 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ pay:`<svg viewBox="0 0 80 80"><rect x="18" y="6" width="36" height="66" rx="7" fill="${INK}"/><rect x="22" y="14" width="28" height="48" rx="3" fill="#ffc93c"/><path d="M28 36 h16 M28 44 h10" stroke="#3a2a00" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="54" r="15" fill="#2fae7a"/><text x="58" y="60" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" font-weight="600" fill="#fff">Rs</text></svg>`,
+ id:`<svg viewBox="0 0 80 80"><rect x="6" y="16" width="68" height="48" rx="7" fill="#fff"/><circle cx="26" cy="38" r="9" fill="#c98a5f"/><path d="M14 58 Q14 48 26 48 Q38 48 38 58Z" fill="#2f6fdc"/><path d="M46 32h18M46 42h14M46 52h18" stroke="#9aa3c0" stroke-width="4" stroke-linecap="round"/></svg>`,
+ clip:`<svg viewBox="0 0 120 120"><rect x="22" y="14" width="76" height="98" rx="10" fill="#ffc93c"/><rect x="31" y="26" width="58" height="78" rx="4" fill="#fff"/><rect x="44" y="6" width="32" height="16" rx="6" fill="${INK}"/><path d="M40 46h40M40 60h40M40 74h24" stroke="#d8deee" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="88" r="22" fill="#2fae7a"/><path d="M75 88 l8 8 l14 -15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+ICON.payD=ICON.pay.replace('font-size="16" font-weight="600" fill="#fff">Rs<','font-size="20" font-weight="600" fill="#fff">$<');
+ICON.payG=ICON.pay.replace(/<text[^>]*>Rs<\/text>/,'<path d="M51 54 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>');
+ICON.clipS=ICON.clip.replace('viewBox="0 0 120 120"','viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet"');
+function resHero(){
+  return `<svg viewBox="0 0 320 170" aria-hidden="true"><circle cx="160" cy="100" r="80" fill="#e6eeff"/><circle cx="160" cy="100" r="56" fill="#d6e4ff"/><rect x="40" y="160" width="240" height="6" rx="3" fill="#cfd8f0"/>
+   ${person(110,162,.72,{skin:'#c98a5f',hs:'long',hair:'#2b211c',top:'#1a9fb8',legs:'#2a3a6a',coat:true})}
+   <g transform="translate(170 40) scale(.95)">${ICON.clip.replace('<svg viewBox="0 0 120 120">','').replace('</svg>','')}</g>
+   <g transform="translate(244 22) scale(.5)">${ICON.mail.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></svg>`;
+}
+function banner(col,ic){
+  return `<div class="ban" style="background:${col}"><svg viewBox="0 0 560 88" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="500" cy="44" r="62" fill="#fff" opacity=".16"/><circle cx="420" cy="96" r="40" fill="#fff" opacity=".1"/><circle cx="360" cy="-6" r="26" fill="#fff" opacity=".1"/><g transform="translate(462 6) scale(.95)">${ICON[ic].replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></svg></div>`;
+}
+function scene(){
+  return `<svg viewBox="0 0 590 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <rect width="590" height="240" fill="#2f6fdc"/>
+   <circle cx="300" cy="120" r="150" fill="#3d7ce6"/><circle cx="300" cy="120" r="100" fill="#4a86ea"/>
+   <rect x="0" y="214" width="590" height="26" fill="#2a62c7"/>
+   <g transform="translate(80 214)"><rect x="-16" y="-34" width="32" height="34" rx="4" fill="#ff7a59"/><ellipse cx="-12" cy="-58" rx="9" ry="22" fill="#2fae7a" transform="rotate(-20 -12 -58)"/><ellipse cx="10" cy="-62" rx="9" ry="24" fill="#3cc28c" transform="rotate(18 10 -62)"/><ellipse cx="0" cy="-70" rx="8" ry="22" fill="#2fae7a"/></g>
+   <g transform="translate(520 60)"><rect x="-30" y="-30" width="60" height="60" rx="14" fill="#fff" opacity=".95"/><rect x="-7" y="-20" width="14" height="40" rx="3" fill="#ff7a59"/><rect x="-20" y="-7" width="40" height="14" rx="3" fill="#ff7a59"/></g>
+   ${person(165,222,1.02,{skin:'#c98a5f',hair:'#2b211c',hs:'short',top:'#1a9fb8',legs:'#2a3a6a',coat:true,clip:true})}
+   <g transform="translate(214 26)"><path d="M0 12 Q0 0 12 0 H96 Q108 0 108 12 V60 Q108 72 96 72 H34 L18 88 L22 72 H12 Q0 72 0 60Z" fill="#fff"/><g transform="translate(16 -2) scale(.95)">${ICON.brain.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></g>
+   ${person(338,222,.98,{skin:'#a8704a',hs:'hijab',scarf:'#2fae7a',top:'#ffc93c',legs:'#34406b'})}
+   ${person(410,222,.96,{skin:'#d9a27a',hs:'grey',top:'#ff7a59',legs:'#5a6488',glasses:true,cane:true})}
+  </svg>`;
+}
+const sel=(id,list,val)=>`<select id="${id}">${['',...list].map(o=>`<option${val===o?' selected':''} value="${esc(o)}">${o||'Choose'}</option>`).join('')}</select>`;
+function views(){
+ const Q=qlist();
+ return [
+ ()=>`<div class="card"><div class="hero">${scene()}</div><div class="in">
+   <h1>Can you spare $1 for your mind?</h1>
+   <p>A quick memory and focus check, covering early memory changes and adult ADHD. A doctor reviews every answer and sends you advice.</p>
+   <div class="chips"><span class="chip">25 questions</span><span class="chip">2 minutes</span><span class="chip">Doctor reviewed</span></div>
+   <button class="btn" data-go="next">Start the check</button>
+   <p class="note">This is a screening, not a diagnosis.</p></div></div>`,
+ ()=>`<div class="card">${banner('#ffc93c','two')}<div class="in">
+   <h2>Who is this check for?</h2><p class="hint">Family members often notice memory changes first.</p>
+   <div class="opts">${[['self','For myself','I am answering about me'],['family','For a family member','Parent, spouse or relative']].map(([v,t,s])=>`<button class="opt${st.who===v?' on':''}" data-who="${v}"><span class="dot"></span><span>${t}<small>${s}</small></span><span class="ico">${ICON[v==='self'?'one':'two']}</span></button>`).join('')}</div>
+   <p class="err" id="err"></p></div></div>`,
+ ()=>`<div class="card">${banner('#8a5cf6','both')}<div class="in">
+   <h2>Which check would you like?</h2><p class="hint">You can take both in one go.</p>
+   <div class="opts">${[['mem','Memory check','AD8 format: early signs of Alzheimer\'s and dementia','8 questions','#2f6fdc'],['foc','Attention and focus check','ASRS format: adult ADHD symptoms, age 18+','17 questions','#8a5cf6'],['both','Both checks','Memory plus attention and focus','25 questions','#2fae7a']].map(([v,t,s,n,c])=>`<button class="opt${st.test===v?' on':''}" style="--c:${c}" data-test="${v}"><span class="dot"></span><span>${t}<small>${s}</small></span><span class="n">${n}</span><span class="ico" style="margin-left:4px">${ICON[v==='mem'?'brain':v==='foc'?'target':'both']}</span></button>`).join('')}</div>
+   <p class="err" id="err"></p></div></div>`,
+ ()=>`<div class="card">${banner('#2fae7a','id')}<div class="in">
+   <h2>${st.who==='family'?'About your family member':'About you'}</h2>
+   <label class="f" for="name">Full name</label><input type="text" id="name" autocomplete="${st.who==='self'?'name':'off'}" value="${esc(st.name)}">
+   <div class="row"><div><label class="f" for="age">Age</label><input type="number" id="age" inputmode="numeric" min="18" max="120" value="${esc(st.age)}"></div>
+   <div><label class="f" for="sex">Sex</label>${sel('sex',['Female','Male','Prefer not to say'],st.sex)}</div></div>
+   <label class="f" for="country">Country</label><select id="country"><option value="">Choose</option>${Object.entries(COUNTRIES).map(([g,l])=>`<optgroup label="${g}">${l.map(c=>`<option${st.country===c.n?' selected':''}>${c.n}</option>`).join('')}</optgroup>`).join('')}</select>
+   ${st.who==='family'?`<label class="f" for="rel">Your relationship to them</label>${sel('rel',['Son or daughter','Son-in-law or daughter-in-law','Grandchild','Spouse or partner','Brother or sister','Parent','Grandparent','Niece or nephew','Cousin','Aunt or uncle','Other relative','Friend','Neighbour','Paid carer','Nurse or healthcare worker','Social worker','Other'],st.rel)}`:''}
+   <p class="err" id="err"></p><div style="height:10px"></div><button class="btn" data-go="next">Continue</button></div></div>`,
+ ...Q.map((x,j)=>()=>{const S=SETS[x.k],col=x.k==='foc'?COLORS[(x.i+4)%8]:COLORS[x.i%8],opts=x.k==='mem'?CH:FR;
+   return `<div class="card">${banner(col,x.k==='mem'?'brain':'target')}<div class="in">
+   <span class="qnum" style="background:${col}">${S.name} · ${x.i+1} of ${x.of}</span>
+   <p class="hint">${S.lead(w())}</p>
+   <h2>${x.k==='foc'&&st.who==='family'?x.q.replace(/\bto you\b/g,'to them').replace(/\byour\b/g,'their').replace(/\byou\b/g,'they'):x.q}</h2>
+   <div class="opts${opts.length>3?' five':''}" role="radiogroup">${opts.map(a=>`<button class="opt${st.a[x.id]===a.v?' on':''}" role="radio" aria-checked="${st.a[x.id]===a.v}" style="--c:${a.c}" data-ans="${x.id}:${a.v}"><span class="dot"></span><span>${a.t}${a.s?`<small>${a.s}</small>`:''}</span></button>`).join('')}</div>
+   ${x.i===0?`<p class="note">${x.k==='mem'?'Based on the AD8 screening format.':'Based on the WHO ASRS v1.1 screening format.'}</p>`:''}</div></div>`}),
+ ()=>`<div class="card">${banner('#ff7a59','mail')}<div class="in">
+   <h2>Where should we send the results?</h2>
+   <p class="hint">Your results will be sent to this email address only.</p>
+   <label class="f" for="email">Email address</label><input type="email" id="email" autocomplete="email" inputmode="email" value="${esc(st.email)}">
+   <label class="f" for="email2">Confirm email address</label><input type="email" id="email2" autocomplete="off" inputmode="email" value="${esc(st.email2)}">
+   <label class="check"><input type="checkbox" id="c1"${st.c1?' checked':''}><span>I understand this is a screening, not a diagnosis.</span></label>
+   <label class="check"><input type="checkbox" id="c2"${st.c2?' checked':''}><span>I agree that the doctor may store and review these answers to give advice.</span></label>
+   <label class="check"><input type="checkbox" id="c3"${st.c3?' checked':''}><span>I may be contacted by email about the result.</span></label>
+   <p class="err" id="err"></p><div style="height:6px"></div><button class="btn" data-go="next">Continue to payment</button></div></div>`,
+ ()=>{const c=cty();return `<div class="card">${banner('#ffc93c',c.p.startsWith('Rs')?'pay':c.p.startsWith('$')?'payD':'payG')}<div class="in">
+   <h2>Doctor review fee</h2>
+   <div class="price"><span>${st.test==='both'?'Memory and focus review':SETS[st.test]?.name+' review'}<br><small class="hint">${esc(c.n)}</small></span><b>${c.p}</b></div>${c.p==='$1'?'<p class="hint" style="margin-top:-8px">Charged in US dollars. Your card converts it to your own currency automatically.</p>':''}
+   ${(()=>{const L=payLink(c,st.pay),ok=Object.values(PAY_LINKS).some(o=>Object.values(o).some(Boolean));
+     return ok?'':'<div class="demo">Payment links are not set up yet, so this works as a demo. Prices are samples.</div>'})()}
+   <p class="f">Pay with</p>
+   <div class="pays">${c.pay.map(p=>`<button class="pay${st.pay===p?' on':''}" data-pay="${p}">${p}</button>`).join('')}</div>
+   ${(()=>{if(!st.pay)return '<p class="err" id="err"></p>';const L=payLink(c,st.pay);
+     if(!L)return `<p class="hint">${esc(st.pay)} is coming soon. Please choose another way to pay for now.</p><p class="err" id="err"></p>`;
+     return `<a class="btn sun" id="paylink" href="${esc(L)}" target="_blank" rel="noopener" style="text-decoration:none">Pay ${c.p} with ${esc(st.pay)}</a>
+     ${/revolut\.me/.test(L)?`<div class="demo" style="margin-top:12px">On the payment page, enter <b>${c.p}</b> and write <b>${st.ref}</b> in the note, so the doctor can match your payment.</div>`:`<p class="hint" style="margin-top:12px">Payment opens in a new page. Your reference <b>${st.ref}</b> is attached so the doctor can match it.</p>`}
+     <label class="check"><input type="checkbox" id="paid"${st.paid?' checked':''}><span>I have completed the payment.</span></label>
+     <p class="err" id="err"></p><button class="btn" data-go="next">Submit my answers</button>`})()}
+   </div></div>`},
+ ()=>{const R=results(Q),who=st.who==='family'?esc(st.name.split(' ')[0]||'their'):'',poss=st.who==='family'?`${who}'s`:'Your',
+   data={ref:st.ref,for:st.who,check:st.test,name:st.name,age:st.age,sex:st.sex,country:st.country,relation:st.rel||undefined,summary:Object.fromEntries(Object.entries(R).map(([k,r])=>[k,{score:r.score,band:r.band}])),answers:Q.map(x=>x.id+'. '+((x.k==='mem'?CH:FR).find(a=>a.v===st.a[x.id])||{t:'Not answered'}).t),email:st.email,payment:st.pay,payment_confirmed_by_user:st.paid};
+   const meter=r=>{const pos=Math.min(100,Math.max(0,(r.n/r.max)*100)),seg=r.zones.map(([a,b,c,l])=>`<div class="seg" style="flex:${b-a+1};background:${c}"><span>${l}</span></div>`).join('');
+     return `<div class="meter"><div class="segs">${seg}</div><div class="pin" style="left:${pos}%"><b>${r.n}</b></div></div><div class="scale"><span>0</span><span>Cut-off ${r.cut}</span><span>${r.max}</span></div>`};
+   const ans=it=>it.k==='mem'?`<span class="pill" style="--c:${it.v==='yes'?'#ff7a59':it.v==='no'?'#2fae7a':'#8a93b5'}">${it.v==='yes'?'Changed':it.v==='no'?'No change':'Not sure'}</span>`
+     :`<span class="dots" aria-label="${FR[it.v]?.t||''}">${[0,1,2,3,4].map(i=>`<i style="background:${i<=it.v?FR[it.v].c:'var(--line)'}"></i>`).join('')}</span><span class="pill" style="--c:${FR[it.v]?.c||'#8a93b5'}">${FR[it.v]?.t||'—'}</span>`;
+   const row=it=>`<div class="ir"><span class="il">${it.label}</span><span class="ia">${ans(it)}</span></div>`;
+   const sub=(l,n,t,c)=>`<div class="sub"><div class="sl"><b>${l}</b><span>${n} of ${t} frequent</span></div><div class="sb"><div style="width:${t?n/t*100:0}%;background:${c}"></div></div></div>`;
+   const block=(k,r)=>{const isM=k==='memory',st2=r.items.filter(i=>i.hit),rest=r.items.filter(i=>!i.hit);
+     return `<section class="res" style="--c:${r.flag?'#ff7a59':'#2fae7a'}">
+      <div class="rh"><span class="ico">${ICON[isM?'brain':'target']}</span><div><p class="rt">${isM?'Memory check (AD8 format)':'Attention and focus check (ASRS v1.1 format)'}</p><p class="rb">${r.band}</p></div></div>
+      ${meter(r)}<p class="rs">${r.score}</p>
+      <h3>What this means</h3><p>${r.meaning}</p>
+      ${isM?'':`<h3>Pattern of symptoms</h3>${sub('Inattention',r.inatt[0],r.inatt[1],'#8a5cf6')}${sub('Hyperactivity and impulsivity',r.hyper[0],r.hyper[1],'#e0457b')}`}
+      <h3>${st2.length?'Areas that stood out':'No areas stood out'}</h3>
+      ${st2.length?`<div class="ilist">${st2.map(row).join('')}</div>`:`<p class="hint">${isM?'No changes were reported in any area.':'No symptoms were reported often enough to stand out.'}</p>`}
+      ${rest.length?`<details class="more"><summary>See the other ${rest.length} answers</summary><div class="ilist">${rest.map(row).join('')}</div></details>`:''}
+      <h3>Helpful next steps</h3><ul class="tips">${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <details class="more"><summary>About this check and its score</summary><p class="hint">${r.about}</p></details>
+     </section>`};
+   const keys=Object.keys(R),flags=keys.filter(k=>R[k].flag).length;
+   const tile=k=>`<div class="tile" style="--c:${R[k].flag?'#ff7a59':'#2fae7a'}"><span class="ico">${ICON[k==='memory'?'brain':'target']}</span><b>${k==='memory'?'Memory':'Focus'}</b><span>${R[k].flag?'Talk to a doctor':'Normal range'}</span></div>`;
+   const next=[['mail',`A copy goes to ${esc(st.email)}`],['id','A doctor reviews the answers within 24 hours'],['clipS',flags?'Book a full assessment to confirm or rule things out':'Repeat the check in a year, or sooner if things change']];
+   return `<div class="card"><div class="in done">
+   <div class="rhero">${resHero()}</div>
+   <h2>${poss} results</h2>
+   <p class="hint">${esc(st.name)}${st.age?`, age ${esc(st.age)}`:''} · Ref ${st.ref}</p>
+   <div class="glance">${keys.map(tile).join('')}</div>
+   <p class="lead">${flags?`${flags>1?'Both checks':'One check'} found signs worth discussing with a doctor. This is common, and it is not a diagnosis.`:`Nothing on ${keys.length>1?'these checks':'this check'} suggests a problem right now.`}</p>
+   ${keys.map(k=>block(k,R[k])).join('')}
+   <div class="next"><h3>What happens next</h3>${next.map(([ic,t])=>`<div class="nx"><span class="ico">${ICON[ic]}</span><span>${t}</span></div>`).join('')}</div>
+   <p class="hint">These are screening results, not a diagnosis.</p>
+   <button class="btn" id="copy" data-copy="1">Copy my results</button>
+   <p class="hint">If you notice sudden confusion, weakness, or trouble speaking or seeing, seek emergency care now.</p>
+   <button class="ghost" data-go="reset">Start a new check</button></div></div>`}
+ ];
+}
+let V=views();
+function results(Q){
+  const out={},fam=st.who==='family',nm=fam?(st.name.split(' ')[0]||'they'):'you',has=fam?`${nm} has`:'you have';
+  const mem=Q.filter(x=>x.k==='mem');
+  if(mem.length){const y=mem.filter(x=>st.a[x.id]==='yes').length,dk=mem.filter(x=>st.a[x.id]==='dk').length,flag=y>=2;
+    out.memory={n:y,max:8,cut:2,zones:[[0,1,'#2fae7a','Normal'],[2,8,'#ff7a59','Needs assessment']],score:`AD8 score ${y} of 8`,flag,
+      band:flag?'Possible memory or thinking problems':'Within the normal range',
+      meaning:(flag?`Changes were reported in ${y} of 8 everyday areas. A score of 2 or more on this type of check means a doctor should look more closely. Many things can cause memory changes, including stress, low mood, poor sleep, medicines, thyroid or vitamin problems, as well as conditions such as Alzheimer's disease. Some of these are very treatable.`
+        :y===1?`One small change was reported. On its own this is within the normal range for this check.`:`No changes in memory or thinking were reported. This is within the normal range for this check.`)+(dk>=3?` ${dk} answers were "Not sure", so this result is less certain. Asking a close family member to answer can help.`:''),
+      items:mem.map(x=>({label:MEML[x.i],k:'mem',v:st.a[x.id],hit:st.a[x.id]==='yes'})),
+      tips:flag?[`Book an appointment with a GP or memory clinic and mention this check`,`Take a family member or close friend who knows ${fam?nm:'you'} well`,`Bring a list of all medicines and supplements`,`Ask whether blood tests (for example thyroid and vitamin B12) are needed`,`Keep a short diary of examples of forgetfulness to share`]
+        :[`Stay physically and socially active, and keep learning new things`,`Look after sleep, blood pressure, hearing and mood`,`Repeat this check every year, or sooner if things change`],
+      about:`Based on the AD8 dementia screening format: 8 questions about change over the last several years. Each "Changed" answer scores 1 point. A total of 2 or more suggests cognitive impairment is possible and a full assessment is recommended. A screening check cannot diagnose Alzheimer's disease or any other condition.`};}
+  const foc=Q.filter(x=>x.k==='foc');
+  if(foc.length){const A=foc.slice(0,6).reduce((t,x)=>t+(+st.a[x.id]||0),0),hit=foc.map((x,i)=>st.a[x.id]>=SH[i]),shA=hit.slice(0,6).filter(Boolean).length,shB=hit.slice(6).filter(Boolean).length,flag=A>=14;
+    const cnt=d=>[foc.filter((x,i)=>FOCD[i]===d&&hit[i]).length,foc.filter((x,i)=>FOCD[i]===d).length];
+    const band=A>=18?'Screen positive, high range':A>=14?'Screen positive':A>=10?'Below cut-off, some symptoms':'Screen negative';
+    out.focus={n:A,max:24,cut:14,zones:[[0,9,'#2fae7a','Low'],[10,13,'#e0a400','Some'],[14,17,'#f08c00','Positive'],[18,24,'#e0457b','High']],score:`Part A score ${A} of 24`,flag,band,part_a_shaded:`${shA} of 6`,part_b_shaded:`${shB} of ${foc.length-6}`,
+      inatt:cnt('I'),hyper:cnt('H'),
+      meaning:flag?`The answers show attention or restlessness symptoms that happen often, at a level consistent with adult ADHD. Other things such as anxiety, low mood, stress or poor sleep can cause similar symptoms, so a full assessment is the way to know for sure.`
+        :A>=10?`Some symptoms were reported, but the score is below the screening cut-off of 14. If they cause problems at work, study or home, it is still worth talking to a doctor.`
+        :`Attention and restlessness symptoms were reported rarely, so ADHD is unlikely on this check.`,
+      items:foc.map((x,i)=>({label:FOCL[x.i],k:'foc',v:+st.a[x.id],hit:hit[i]})),
+      tips:flag?[`Ask a GP or psychiatrist about a full adult ADHD assessment`,`Note examples from work, study and home, and from childhood if you can`,`Mention sleep, mood and stress, as these can look similar`,`Simple supports help now: lists, phone reminders and breaking tasks into steps`]
+        :[`Good sleep, exercise and regular breaks help focus`,`If symptoms grow or affect daily life, take the check again or speak to a doctor`],
+      about:`Based on the WHO adult ADHD self-report scale (ASRS v1.1) format: questions about the last 6 months. The first 6 answers are scored 0 to 4 (Never to Very often) and added up, from 0 to 24. A total of 14 or more screens positive. The other answers show the pattern of symptoms. A screening check cannot diagnose ADHD.`};}
+  return out;
+}
+function save(){const g=id=>document.getElementById(id);for(const k of['name','age','sex','country','rel','email','email2'])if(g(k))st[k]=g(k).value.trim();for(const k of['c1','c2','c3','paid'])if(g(k))st[k]=g(k).checked}
+function check(){
+  const s=st.step,CT=4+qlist().length;
+  if(s===1&&!st.who)return'Please choose one option.';
+  if(s===2&&!st.test)return'Please choose a check.';
+  if(s===3){if(!st.name)return'Please enter a name.';const a=+st.age;if(!a||a<18||a>120)return'Please enter an age between 18 and 120.';if(!st.country)return'Please choose a country.';if(st.who==='family'&&!st.rel)return'Please choose your relationship.'}
+  if(s===CT){if(!/^\S+@\S+\.\S+$/.test(st.email))return'Please enter the email where results should go.';if(st.email.toLowerCase()!==st.email2.toLowerCase())return'The two email addresses do not match.';if(!st.c1||!st.c2)return'Please tick the first two boxes to continue.'}
+  if(s===CT+1){if(!st.pay)return'Please choose a payment method.';if(!payLink(cty(),st.pay))return'Please choose another way to pay.';if(!st.paid)return'Please complete the payment and tick the box.'}
+  return'';
+}
+function loader(){
+  const steps=st.test!=='foc'?['Scoring memory answers']:[];if(st.test!=='mem')steps.push('Scoring attention answers');steps.push('Comparing with screening cut-offs','Preparing your results');
+  return `<div class="card"><div class="in done"><div class="think">${thinkArt()}</div><h2>Checking your answers</h2><div class="steps">${steps.map((t,i)=>`<p class="stp" style="animation-delay:${i*0.45}s"><span class="sd"></span>${t}</p>`).join('')}</div><div class="lbar"><div></div></div></div></div>`;
+}
+function thinkArt(){
+  return `<svg viewBox="0 0 200 160" aria-hidden="true"><circle cx="100" cy="80" r="70" fill="#e6eeff"/><g class="orb"><circle cx="100" cy="14" r="8" fill="#ffc93c"/><circle cx="166" cy="80" r="6" fill="#2fae7a"/><circle cx="34" cy="80" r="6" fill="#ff7a59"/><circle cx="100" cy="146" r="5" fill="#8a5cf6"/></g><g transform="translate(60 38)" class="pulse">${ICON.brain.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g><path class="ecg" d="M38 120 H78 L86 106 L96 132 L106 112 L112 120 H162" fill="none" stroke="#2f6fdc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function render(){
+  V=views();
+  if(st.step>V.length-1)st.step=V.length-1;
+  app.innerHTML=`<div class="step">${st.loading&&st.step===V.length-1?loader():V[st.step]()}</div>`;
+  const s=st.step,last=V.length-1;
+  fill.style.width=(s/last*100)+'%';
+  count.textContent=s===0||s===last?'':`Step ${s} of ${last-1}`;
+  back.hidden=s===0||s===last;
+  window.scrollTo({top:0});
+}
+function go(d){
+  save();
+  if(d==='reset'){st=blank();return render()}
+  const e=check();if(e){const el=document.getElementById('err');if(el)el.textContent=e;return}
+  st.step=Math.min(st.step+1,V.length-1);
+  if(st.step===V.length-1){st.loading=true;setTimeout(()=>{st.loading=false;render()},2000)}
+  if(st.step===V.length-2&&!st.ref)st.ref='MC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  render();
+}
+app.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.go)return go(b.dataset.go);
+  if(b.dataset.copy){const R=results(qlist()),t=[`Memory and focus check, ref ${st.ref}`,...Object.entries(R).map(([k,r])=>`${k==='memory'?'Memory (AD8 format)':'Attention and focus (ASRS v1.1 format)'}: ${r.band}, ${r.score}.\n${r.meaning}\nAreas that stood out: ${r.items.filter(i=>i.hit).map(i=>i.label).join(', ')||'none'}`),'Screening only, not a diagnosis.'].join('\n');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}return}
+  if(b.dataset.who){st.who=b.dataset.who;render();setTimeout(()=>go('next'),220);return}
+  if(b.dataset.test){st.test=b.dataset.test;render();setTimeout(()=>go('next'),220);return}
+  if(b.dataset.ans){const[id,v]=b.dataset.ans.split(':');st.a[id]=id.startsWith('foc')?+v:v;render();setTimeout(()=>go('next'),260);return}
+  if(b.dataset.pay){save();if(st.pay!==b.dataset.pay)st.paid=false;st.pay=b.dataset.pay;render()}
+});
+app.addEventListener('change',ev=>{if(ev.target.id==='country'){st.country=ev.target.value;st.pay='';st.paid=false}});
+app.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type!=='checkbox'){ev.preventDefault();go('next')}});
+back.addEventListener('click',()=>{save();if(st.step>0){st.step--;render()}});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&typeof d.step==='number')st={...blank(),...d,loading:false};render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
