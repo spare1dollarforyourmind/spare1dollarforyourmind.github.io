@@ -113,6 +113,26 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
 .price-tag b{font-family:Fredoka,sans-serif;font-size:30px;line-height:1;color:#0f766e}
 .price-tag span{font-weight:800;color:var(--ink)}
 .peek{margin-top:22px;text-align:left}
+.rep{border-radius:22px;padding:16px;background:linear-gradient(160deg,#e6f4f1,#fff4e0);border:2px solid #b5d8d0;box-shadow:0 10px 24px -16px rgba(15,118,110,.55)}
+.rep-h{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#0f766e;background:#fff;border-radius:99px;padding:4px 12px;margin-bottom:12px}
+.rep-dot{width:8px;height:8px;border-radius:50%;background:#2fae7a;box-shadow:0 0 0 0 rgba(47,174,122,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(47,174,122,0)}100%{box-shadow:0 0 0 0 rgba(47,174,122,0)}}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rcard{background:#fff;border-radius:18px;padding:12px 8px;text-align:center;display:grid;justify-items:center;gap:4px}
+.ring{width:84px;height:84px}
+.r1{animation:fillr1 1.4s .4s ease-out forwards}.r2{animation:fillr2 1.4s .7s ease-out forwards}
+@keyframes fillr1{to{stroke-dashoffset:176}}@keyframes fillr2{to{stroke-dashoffset:75}}
+.rcard b{font-size:16px}
+.tag{font-size:12px;font-weight:800;color:color-mix(in srgb,var(--c) 70%,#000);background:color-mix(in srgb,var(--c) 18%,#fff);border-radius:99px;padding:2px 10px}
+.lock{position:relative;margin-top:12px;border-radius:16px;background:#fff;padding:12px 14px;overflow:hidden}
+.blur{filter:blur(4px);user-select:none;font-size:14px;line-height:1.45;color:#123a37}.blur p{margin:0 0 6px}
+.lock-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35)}
+.lock-b span{display:inline-flex;align-items:center;gap:8px;background:#0f766e;color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:8px 16px;box-shadow:0 6px 14px -6px rgba(15,118,110,.7)}
+.perks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-weight:700;font-size:15px}
+.perks li{display:flex;align-items:center;gap:10px}
+.pi{flex:none;width:24px;height:24px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.r1{animation:none;stroke-dashoffset:176}.r2{animation:none;stroke-dashoffset:75}.rep-dot{animation:none}}
+
 .peek-t{font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .peek-t span{font-size:12px;font-weight:800;color:var(--soft);border:1.5px solid var(--line);border-radius:99px;padding:1px 8px}
 .peek-c{border:2px solid #2fae7a;border-radius:20px;padding:14px;background:color-mix(in srgb,#2fae7a 8%,var(--card))}
@@ -367,10 +387,14 @@ function views(){
    <div class="price-tag"><b>$1</b><span>Less than a cup of tea</span></div>
    <button class="btn" data-go="next">Start the check</button>
    <p class="note">This is a screening, not a diagnosis.</p>
-   <div class="peek"><p class="peek-t">What you'll get <span>Example</span></p>
-    <div class="peek-c"><div class="rh"><span class="ico">${ICON.brain}</span><div><p class="rt">Memory check</p><p class="rb">Within the normal range</p></div></div>
-     <div class="meter"><div class="segs"><div class="seg" style="flex:2;background:#2fae7a"><span>Normal</span></div><div class="seg" style="flex:7;background:#ff7a59"><span>Needs assessment</span></div></div><div class="pin" style="left:12.5%"><b>1</b></div></div><div class="scale"><span>0</span><span>Cut-off 2</span><span>8</span></div>
-     <ul class="peek-l"><li><span class="sd"></span>Your score and what it means</li><li><span class="sd"></span>Areas that stood out</li><li><span class="sd"></span>Next steps, emailed to you</li></ul></div></div>
+   <div class="peek"><p class="peek-t">Your personal report <span>Sample</span></p>
+    <div class="rep">
+     <div class="rep-h"><span class="rep-dot"></span>Report ready in 2 seconds</div>
+     <div class="rings"><div class="rcard"><svg viewBox="0 0 80 80" class="ring" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#e3ece9" stroke-width="9"/><circle class="r1" cx="40" cy="40" r="32" fill="none" stroke="#2fae7a" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="19" fill="#123a37">1<tspan font-size="11" fill="#557571">/8</tspan></text></svg><b>Memory</b><span class="tag" style="--c:#2fae7a">Normal range</span></div><div class="rcard"><svg viewBox="0 0 80 80" class="ring" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#e3ece9" stroke-width="9"/><circle class="r2" cx="40" cy="40" r="32" fill="none" stroke="#f2a541" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="19" fill="#123a37">15<tspan font-size="11" fill="#557571">/24</tspan></text></svg><b>Focus</b><span class="tag" style="--c:#f2a541">Worth a check</span></div></div>
+     <div class="lock"><div class="blur"><p><b>Areas that stood out:</b> trouble finishing tasks, restlessness, forgetting appointments</p><p><b>Doctor's next steps:</b> speak with your GP about an ADHD assessment and try a daily planner</p></div>
+      <div class="lock-b"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Unlocks for $1</span></div></div>
+     <ul class="perks"><li><span class="pi">&#10003;</span>Your scores explained in plain words</li><li><span class="pi">&#10003;</span>Areas that stood out for you</li><li><span class="pi">&#10003;</span>Clear next steps from a doctor</li><li><span class="pi">&#10003;</span>A copy sent to your email</li></ul>
+    </div></div>
    <h3 class="sec">How it works</h3>
    <ol class="how">
     <li><span class="hn" style="background:#0f766e">1</span><span><b>Answer 25 questions</b><small>About 2 minutes, on your phone</small></span></li>
