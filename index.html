@@ -6,7 +6,7 @@
 <title>Can You Spare $1 for Your Mind?</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can you spare $1 for your mind?">
-<meta property="og:description" content="A doctor-reviewed memory and focus check: early memory changes and adult ADHD in 25 questions.">
+<meta property="og:description" content="A memory and focus check designed by mental health doctors: early memory changes and adult ADHD in 25 questions.">
 <meta property="og:url" content="https://spare1dollarforyourmind.github.io/">
 <meta property="og:image" content="https://spare1dollarforyourmind.github.io/thumb.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%232f6fdc'/%3E%3Cpath d='M40 16 C29 9 15 16 18 29 C10 33 10 47 19 51 C18 62 31 67 40 61 Z' fill='%23ffb3c7'/%3E%3Cpath d='M40 16 C51 9 65 16 62 29 C70 33 70 47 61 51 C62 62 49 67 40 61 Z' fill='%23ff98b4'/%3E%3C/svg%3E">
-<meta name="description" content="Can you spare $1 for your mind? A doctor-reviewed memory and focus check: early memory changes and adult ADHD in 25 questions.">
+<meta name="description" content="Can you spare $1 for your mind? A memory and focus check designed by mental health doctors: early memory changes and adult ADHD in 25 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -146,6 +146,32 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
 .mus .note-i{font-size:16px;line-height:1}
 .mus.on{background:var(--blue);color:#fff}
 .mus.on .note-i{animation:beat 1s ease-in-out infinite}
+.foot{max-width:560px;margin:8px auto 40px;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:14px;color:var(--soft)}
+.foot a{color:var(--blue);font-weight:700}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,30,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modal[hidden]{display:none}
+.modal-c{position:relative;background:var(--card);color:var(--ink);border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:24px 22px 22px;text-align:left;font-size:15px;line-height:1.55}
+.modal-c h2{margin:0 30px 4px 0}.modal-c h3{font-size:16px;margin:16px 0 4px}.modal-c ul{padding-left:20px;margin:4px 0}.modal-c .btn{margin-top:18px}
+.x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--blue2);color:var(--ink);font-size:24px;cursor:pointer}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:540px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(10,30,28,.25);font-size:14px}
+.cookie[hidden]{display:none}.cookie p{margin:0 0 10px}.cookie a{color:var(--blue);font-weight:700}
+.cookie-b{display:flex;gap:10px}.cookie-b .btn,.cookie-b .ghost{flex:1;margin:0;padding:12px}
+.famcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:14px;border-radius:20px;border:2px solid #f2a541;background:#fff4e0;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.famcard .fc-ico{flex:none;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center}
+.famcard .fc-ico svg{width:38px;height:38px}
+.famcard b{display:block;font-size:17px}.famcard .fc-t span{display:block;font-size:14px;color:var(--soft);line-height:1.35;margin-top:2px}
+.famcard .fc-a{flex:none;font-size:24px;font-weight:800;color:#d9861f}
+.high{margin:18px 0 8px;padding:16px 18px;border-radius:20px;background:#fff4e0;border:2px solid #f2a541;text-align:left}
+.high h3{margin:0 0 8px}.high ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.sos{margin:12px 0;padding:12px 16px;border-radius:16px;background:var(--blue2);font-size:14px;line-height:1.45;text-align:left}
+.sos a{color:var(--blue);font-weight:800}
+@media print{
+ body{background:#fff!important}
+ .no-print,.top,#cookie,.modal,.sticky,.mus,.btn,.ghost,.foot{display:none!important}
+ .card{box-shadow:none!important;border:1px solid #ddd}
+ details>summary{list-style:none}
+ *{animation:none!important}
+}
 @keyframes walkL{from{transform:translateX(-190px)}to{transform:none}}
 @keyframes walkR{from{transform:translateX(230px)}to{transform:none}}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
@@ -240,6 +266,21 @@ pre{overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
   <span class="count" id="count"></span>
 </div></div>
 <main id="app" aria-live="polite"></main>
+<footer class="foot no-print"><a href="#" data-privacy="1">Privacy policy</a><span id="contactLink"></span><span>A screening, not a diagnosis</span></footer>
+<div class="modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="pvT" hidden><div class="modal-c">
+ <button class="x" data-close="1" aria-label="Close">&times;</button>
+ <h2 id="pvT">Privacy policy</h2>
+ <p class="hint">Last updated: 3 December 2026</p>
+ <h3>Who we are</h3><p>"Can you spare $1 for your mind?" is an online memory and focus screening service designed by mental health doctors. <span id="pvContact"></span></p>
+ <h3>What we collect</h3><ul><li>The name, age, sex and country you enter, and your relationship to the person if you answer for a family member.</li><li>Your answers to the questions and the results.</li><li>The email address you give us.</li><li>A payment reference from PayPal. We never see or store card details.</li></ul>
+ <h3>Why we use it</h3><p>Only to work out your results, show them on screen and email them to you. Answers about memory and attention are health information, so we use them only with your clear consent, which you give with the tick boxes before payment.</p>
+ <h3>Where it goes</h3><ul><li>Your answers are scored in your own browser. This website has no database and does not store them.</li><li>Your results are sent to your email through EmailJS and Gmail. A copy stays in our sent email, which we delete after 12 months.</li><li>Payments are handled by PayPal under its own privacy policy.</li><li>The website is hosted by GitHub Pages.</li><li>If you accept cookies, Google Analytics and the Meta (Facebook) Pixel record visits and whether a check was started or paid for. They never receive your answers or results.</li></ul>
+ <h3>Your rights</h3><p>You can ask for a copy of your data or ask us to delete it at any time by emailing us. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office (UK) or the Data Protection Commission (Ireland), or the data authority in your country.</p>
+ <h3>Age</h3><p>This service is for adults aged 18 and over.</p>
+ <h3>Important</h3><p>This is a screening, not a diagnosis. It does not replace a consultation with a doctor.</p>
+ <button class="btn" data-close="1">Close</button>
+</div></div>
+<div class="cookie no-print" id="cookie" hidden><p>We use cookies to see which adverts work. They never see your answers. <a href="#" data-privacy="1">Learn more</a></p><div class="cookie-b"><button class="ghost" id="ckNo">No thanks</button><button class="btn" id="ckYes">Accept</button></div></div>
 <script>
 {
 const COLORS=['#0f766e','#ff7a59','#2fae7a','#e0a400','#8a5cf6','#e0457b','#1a9fb8','#f08c00'];
@@ -337,11 +378,11 @@ const ICON={
  brain:`<svg viewBox="0 0 80 80"><path d="M40 14 C28 6 12 14 15 28 C6 32 6 48 16 52 C15 64 30 70 40 63 Z" fill="#ffb3c7"/><path d="M40 14 C52 6 68 14 65 28 C74 32 74 48 64 52 C65 64 50 70 40 63 Z" fill="#ff98b4"/><path d="M40 16 V62 M22 30 Q30 30 30 40 M18 46 Q28 44 32 52 M58 30 Q50 30 50 40 M62 46 Q52 44 48 52 M30 20 Q34 26 30 30 M50 20 Q46 26 50 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="36" y="62" width="8" height="12" rx="3" fill="#ff98b4"/></svg>`,
  target:`<svg viewBox="0 0 80 80"><circle cx="38" cy="44" r="30" fill="#ff7a59"/><circle cx="38" cy="44" r="22" fill="#fff"/><circle cx="38" cy="44" r="14" fill="#ff7a59"/><circle cx="38" cy="44" r="6" fill="#fff"/><path d="M38 44 L70 12" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M64 8 L74 6 L72 16 Z M66 14 L76 12" fill="#ffc93c" stroke="#ffc93c" stroke-width="3"/></svg>`,
  both:`<svg viewBox="0 0 80 80"><g transform="translate(-4 2) scale(.62)"><path d="M40 14 C28 6 12 14 15 28 C6 32 6 48 16 52 C15 64 30 70 40 63 Z" fill="#ffb3c7"/><path d="M40 14 C52 6 68 14 65 28 C74 32 74 48 64 52 C65 64 50 70 40 63 Z" fill="#ff98b4"/></g><g transform="translate(32 30) scale(.6)"><circle cx="38" cy="44" r="30" fill="#ff7a59"/><circle cx="38" cy="44" r="18" fill="#fff"/><circle cx="38" cy="44" r="8" fill="#ff7a59"/></g></svg>`,
- one:`<svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="13" fill="#c98a5f"/><path d="M27 24 Q26 10 40 11 Q54 10 53 24 Q46 17 40 18 Q34 17 27 24Z" fill="#2b211c"/><path d="M18 74 Q18 44 40 44 Q62 44 62 74Z" fill="#0f766e"/></svg>`,
- two:`<svg viewBox="0 0 80 80"><circle cx="54" cy="30" r="11" fill="#a8704a"/><path d="M42 30 Q40 15 54 16 Q68 15 66 30 Q68 46 54 47 Q40 46 42 30Z M46 29 Q46 39 54 41 Q62 39 62 29 Q62 20 54 20 Q46 20 46 29Z" fill="#2fae7a" fill-rule="evenodd"/><path d="M36 76 Q36 50 54 50 Q72 50 72 76Z" fill="#2fae7a"/><circle cx="26" cy="34" r="11" fill="#d9a27a"/><path d="M15 32 Q14 19 26 20 Q38 19 37 32 Q33 26 26 27 Q19 26 15 32Z" fill="#d9dde8"/><path d="M8 76 Q8 52 26 52 Q44 52 44 76Z" fill="#ff7a59"/></svg>`,
+ one:`<svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="13" fill="#f3cfb3"/><path d="M27 24 Q26 10 40 11 Q54 10 53 24 Q46 17 40 18 Q34 17 27 24Z" fill="#2b211c"/><path d="M18 74 Q18 44 40 44 Q62 44 62 74Z" fill="#0f766e"/></svg>`,
+ two:`<svg viewBox="0 0 80 80"><circle cx="54" cy="30" r="11" fill="#f3cfb3"/><path d="M43 30 Q42 17 54 17 Q66 17 65 30 Q60 23 54 23 Q48 23 43 30Z M43 27 L42 45 Q45 47 47 43 L47 29Z M65 27 L66 45 Q63 47 61 43 L61 29Z" fill="#c99a4e"/><path d="M36 76 Q36 50 54 50 Q72 50 72 76Z" fill="#2fae7a"/><circle cx="26" cy="34" r="11" fill="#f3cfb3"/><path d="M15 32 Q14 19 26 20 Q38 19 37 32 Q33 26 26 27 Q19 26 15 32Z" fill="#d9dde8"/><path d="M8 76 Q8 52 26 52 Q44 52 44 76Z" fill="#ff7a59"/></svg>`,
  mail:`<svg viewBox="0 0 80 80"><rect x="8" y="20" width="64" height="44" rx="6" fill="#fff"/><path d="M8 26 L40 46 L72 26" fill="none" stroke="#ff7a59" stroke-width="4" stroke-linejoin="round"/><circle cx="64" cy="20" r="12" fill="#2fae7a"/><path d="M58 20 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
  pay:`<svg viewBox="0 0 80 80"><rect x="18" y="6" width="36" height="66" rx="7" fill="${INK}"/><rect x="22" y="14" width="28" height="48" rx="3" fill="#ffc93c"/><path d="M28 36 h16 M28 44 h10" stroke="#3a2a00" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="54" r="15" fill="#2fae7a"/><text x="58" y="60" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" font-weight="600" fill="#fff">Rs</text></svg>`,
- id:`<svg viewBox="0 0 80 80"><rect x="6" y="16" width="68" height="48" rx="7" fill="#fff"/><circle cx="26" cy="38" r="9" fill="#c98a5f"/><path d="M14 58 Q14 48 26 48 Q38 48 38 58Z" fill="#0f766e"/><path d="M46 32h18M46 42h14M46 52h18" stroke="#9aa3c0" stroke-width="4" stroke-linecap="round"/></svg>`,
+ id:`<svg viewBox="0 0 80 80"><rect x="6" y="16" width="68" height="48" rx="7" fill="#fff"/><circle cx="26" cy="38" r="9" fill="#f3cfb3"/><path d="M14 58 Q14 48 26 48 Q38 48 38 58Z" fill="#0f766e"/><path d="M46 32h18M46 42h14M46 52h18" stroke="#9aa3c0" stroke-width="4" stroke-linecap="round"/></svg>`,
  clip:`<svg viewBox="0 0 120 120"><rect x="22" y="14" width="76" height="98" rx="10" fill="#ffc93c"/><rect x="31" y="26" width="58" height="78" rx="4" fill="#fff"/><rect x="44" y="6" width="32" height="16" rx="6" fill="${INK}"/><path d="M40 46h40M40 60h40M40 74h24" stroke="#d8deee" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="88" r="22" fill="#2fae7a"/><path d="M75 88 l8 8 l14 -15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 ICON.payD=ICON.pay.replace('font-size="16" font-weight="600" fill="#fff">Rs<','font-size="20" font-weight="600" fill="#fff">$<');
@@ -349,7 +390,7 @@ ICON.payG=ICON.pay.replace(/<text[^>]*>Rs<\/text>/,'<path d="M51 54 l5 5 l9 -10"
 ICON.clipS=ICON.clip.replace('viewBox="0 0 120 120"','viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet"');
 function resHero(){
   return `<svg viewBox="0 0 320 170" aria-hidden="true"><circle cx="160" cy="100" r="80" fill="#e6eeff"/><circle cx="160" cy="100" r="56" fill="#d6e4ff"/><rect x="40" y="160" width="240" height="6" rx="3" fill="#cfd8f0"/>
-   ${person(110,162,.72,{skin:'#c98a5f',hs:'long',hair:'#2b211c',top:'#1a9fb8',legs:'#2a3a6a',coat:true})}
+   ${person(110,162,.72,{skin:'#f3cfb3',hs:'long',hair:'#2b211c',top:'#1a9fb8',legs:'#2a3a6a',coat:true})}
    <g transform="translate(170 40) scale(.95)">${ICON.clip.replace('<svg viewBox="0 0 120 120">','').replace('</svg>','')}</g>
    <g transform="translate(244 22) scale(.5)">${ICON.mail.replace('<svg viewBox="0 0 80 80">','').replace('</svg>','')}</g></svg>`;
 }
@@ -382,18 +423,19 @@ function views(){
  return [
  ()=>`<div class="card"><div class="hero">${scene()}<button class="mus${musicOn?' on':''}" data-music="1" aria-pressed="${musicOn}"><span class="note-i">&#9835;</span>${musicOn?'Music on':'Music'}</button></div><div class="in">
    <h1>Can you spare $1 for your mind?</h1>
-   <p>A quick memory and focus check, covering early memory changes and adult ADHD. A doctor reviews every answer and sends you advice.</p>
-   <div class="chips"><span class="chip">25 questions</span><span class="chip">2 minutes</span><span class="chip">Doctor reviewed</span></div>
+   <p>A quick memory and focus check, covering early memory changes and adult ADHD, with clear advice written by doctors.</p>
+   <div class="chips"><span class="chip">25 questions</span><span class="chip">2 minutes</span><span class="chip">Doctor designed</span></div>
    <div class="price-tag"><b>$1</b><span>Less than a cup of tea</span></div>
    <button class="btn" data-go="next">Start the check</button>
    <p class="note">This is a screening, not a diagnosis.</p>
+   <button class="famcard" data-fam="1"><span class="fc-ico">${ICON.two}</span><span class="fc-t"><b>Worried about Mum or Dad?</b><span>Answer for a parent or relative in 2 minutes. Family often notice memory changes first.</span></span><span class="fc-a" aria-hidden="true">&rarr;</span></button>
    <div class="peek"><p class="peek-t">Your personal report <span>Sample</span></p>
     <div class="rep">
      <div class="rep-h"><span class="rep-dot"></span>Report ready in 2 seconds</div>
      <div class="rings"><div class="rcard"><svg viewBox="0 0 80 80" class="ring" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#e3ece9" stroke-width="9"/><circle class="r1" cx="40" cy="40" r="32" fill="none" stroke="#2fae7a" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="19" fill="#123a37">1<tspan font-size="11" fill="#557571">/8</tspan></text></svg><b>Memory</b><span class="tag" style="--c:#2fae7a">Normal range</span></div><div class="rcard"><svg viewBox="0 0 80 80" class="ring" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#e3ece9" stroke-width="9"/><circle class="r2" cx="40" cy="40" r="32" fill="none" stroke="#f2a541" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="19" fill="#123a37">15<tspan font-size="11" fill="#557571">/24</tspan></text></svg><b>Focus</b><span class="tag" style="--c:#f2a541">Worth a check</span></div></div>
-     <div class="lock"><div class="blur"><p><b>Areas that stood out:</b> trouble finishing tasks, restlessness, forgetting appointments</p><p><b>Doctor's next steps:</b> speak with your GP about an ADHD assessment and try a daily planner</p></div>
+     <div class="lock"><div class="blur"><p><b>Areas that stood out:</b> trouble finishing tasks, restlessness, forgetting appointments</p><p><b>Your next steps:</b> speak with your GP about an ADHD assessment and try a daily planner</p></div>
       <div class="lock-b"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Unlocks for $1</span></div></div>
-     <ul class="perks"><li><span class="pi">&#10003;</span>Your scores explained in plain words</li><li><span class="pi">&#10003;</span>Areas that stood out for you</li><li><span class="pi">&#10003;</span>Clear next steps from a doctor</li><li><span class="pi">&#10003;</span>A copy sent to your email</li></ul>
+     <ul class="perks"><li><span class="pi">&#10003;</span>Your scores explained in plain words</li><li><span class="pi">&#10003;</span>Areas that stood out for you</li><li><span class="pi">&#10003;</span>Clear next steps written by doctors</li><li><span class="pi">&#10003;</span>A copy sent to your email</li></ul>
     </div></div>
    <h3 class="sec">How it works</h3>
    <ol class="how">
@@ -407,7 +449,7 @@ function views(){
     <div class="tool"><b>ASRS v1.1</b><span>Adult ADHD screening, World Health Organization</span></div>
    </div>
    <div class="doc"><span class="av"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/></svg></span><div><b>Designed by mental health doctors</b><span>Built on validated international screening tools</span></div></div>
-   <div class="priv"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#2fae7a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2fae7a" stroke-width="2.5"/></svg><span><b>Private and confidential.</b> Your answers are seen only by the doctor and never shared or sold.</span></div>
+   <div class="priv"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#2fae7a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2fae7a" stroke-width="2.5"/></svg><span><b>Private and confidential.</b> Your answers stay private and are never shared or sold.</span></div>
    <p class="note">A screening helps you decide whether to see a doctor. It is not a diagnosis.</p>
    <div class="home-pad"></div>
    </div></div><div class="sticky" id="sticky"><button class="btn" data-go="next">Start the check · $1</button></div>`,
@@ -440,12 +482,12 @@ function views(){
    <label class="f" for="email">Email address</label><input type="email" id="email" autocomplete="email" inputmode="email" value="${esc(st.email)}">
    <label class="f" for="email2">Confirm email address</label><input type="email" id="email2" autocomplete="off" inputmode="email" value="${esc(st.email2)}">
    <label class="check"><input type="checkbox" id="c1"${st.c1?' checked':''}><span>I understand this is a screening, not a diagnosis.</span></label>
-   <label class="check"><input type="checkbox" id="c2"${st.c2?' checked':''}><span>I agree that the doctor may store and review these answers to give advice.</span></label>
+   <label class="check"><input type="checkbox" id="c2"${st.c2?' checked':''}><span>I agree that my answers are used to work out my results and send them to my email. <a href="#" data-privacy="1">Privacy policy</a></span></label>
    <label class="check"><input type="checkbox" id="c3"${st.c3?' checked':''}><span>I may be contacted by email about the result.</span></label>
    <p class="err" id="err"></p><div style="height:6px"></div><button class="btn" data-go="next">Continue to payment</button></div></div>`,
  ()=>{const c=cty();return `<div class="card">${banner('#ffc93c','payD')}<div class="in">
-   <h2>Doctor review fee</h2>
-   <div class="price"><span>${st.test==='both'?'Memory and focus review':SETS[st.test]?.name+' review'}<br><small class="hint">${esc(c.n)}</small></span><b>$1</b></div>
+   <h2>Your report fee</h2>
+   <div class="price"><span>${st.test==='both'?'Memory and focus report':SETS[st.test]?.name+' report'}<br><small class="hint">${esc(c.n)}</small></span><b>$1</b></div>
    <p class="hint" style="margin-top:-8px">A one-off payment of 1 US dollar. Checkout may show it in your own currency.</p>
    <div class="secure"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#2fae7a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2fae7a" stroke-width="2.5"/></svg><span>Pay securely with PayPal or a debit or credit card. Your results open as soon as the payment is confirmed.</span></div>
    <p class="err" id="err">${esc(st.payErr||'')}</p>
@@ -474,7 +516,7 @@ function views(){
      </section>`};
    const keys=Object.keys(R),flags=keys.filter(k=>R[k].flag).length;
    const tile=k=>`<div class="tile" style="--c:${R[k].flag?'#ff7a59':'#2fae7a'}"><span class="ico">${ICON[k==='memory'?'brain':'target']}</span><b>${k==='memory'?'Memory':'Focus'}</b><span>${R[k].flag?'Talk to a doctor':'Normal range'}</span></div>`;
-   const next=[['mail',`<span id="mailnote">${mailMsg()}</span>`],['id','A doctor reviews the answers within 24 hours'],['clipS',flags?'Book a full assessment to confirm or rule things out':'Repeat the check in a year, or sooner if things change']];
+   const next=[['mail',`<span id="mailnote">${mailMsg()}</span>`],['id','Show this report to your GP or doctor. You can print it or save it as a PDF'],['clipS',flags?'Book a full assessment to confirm or rule things out':'Repeat the check in a year, or sooner if things change']];
    return `<div class="card"><div class="in done">
    <div class="rhero">${resHero()}</div>
    <h2>${poss} results</h2>
@@ -483,10 +525,17 @@ function views(){
    <p class="lead">${flags?`${flags>1?'Both checks':'One check'} found signs worth discussing with a doctor. This is common, and it is not a diagnosis.`:`Nothing on ${keys.length>1?'these checks':'this check'} suggests a problem right now.`}</p>
    ${keys.map(k=>block(k,R[k])).join('')}
    <div class="next"><h3>What happens next</h3>${next.map(([ic,t])=>`<div class="nx"><span class="ico">${ICON[ic]}</span><span>${t}</span></div>`).join('')}</div>
+   ${flags?`<div class="high"><h3>${st.who==='family'?'The':'Your'} score is higher. What now?</h3>
+    <ol><li><b>Don't panic.</b> A higher score is common and has many possible causes, such as stress, poor sleep, low mood, thyroid problems or medicines.</li>
+    <li><b>Book a GP or doctor appointment</b> in the next few weeks and show them this report.</li>
+    ${R.memory&&R.memory.flag?`<li><b>For memory:</b> if you can, bring a family member who knows ${st.who==='family'?'them':'you'} well.</li>`:''}
+    ${R.focus&&R.focus.flag?`<li><b>For focus:</b> ask about a full adult ADHD assessment.</li>`:''}</ol></div>`:''}
+   <div class="sos"><b>If you feel very low or think about harming yourself,</b> please talk to someone now. Call your local emergency number, or in the UK and Ireland call Samaritans free on <a href="tel:116123">116 123</a>, any time.</div>
    <p class="hint">These are screening results, not a diagnosis.</p>
-   <button class="btn" id="copy" data-copy="1">Copy my results</button>
+   <button class="btn no-print" data-print="1">Print or save as PDF</button>
+   <button class="ghost no-print" id="copy" data-copy="1">Copy my results</button>
    <p class="hint">If you notice sudden confusion, weakness, or trouble speaking or seeing, seek emergency care now.</p>
-   <button class="ghost" data-go="reset">Start a new check</button></div></div>`}
+   <button class="ghost no-print" data-go="reset">Start a new check</button></div></div>`}
  ];
 }
 let V=views();
@@ -543,6 +592,44 @@ function loadPP(){
 }
 /* EMAIL RESULTS via EmailJS (public IDs only; safe to keep in this file) */
 const EMAILJS={service:'service_a41ycu3',template:'template_0x59x3l',key:'UTs4gmbumM2bZDnsJ'};
+/* ===== SETTINGS YOU CAN FILL IN ===== */
+const CONTACT_EMAIL='';      // e.g. 'hello@yourdomain.com'
+const FB_PIXEL_ID='';        // Meta Pixel ID, numbers only, e.g. '1234567890'
+const GA_ID='';              // Google Analytics 4 ID, e.g. 'G-ABC123XYZ'
+/* ==================================== */
+let trackOK=false;
+function consent(){try{return localStorage.getItem('ck')}catch(e){return null}}
+function setConsent(v){try{localStorage.setItem('ck',v)}catch(e){}}
+function loadTrackers(){
+  if(trackOK)return;trackOK=true;
+  if(FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',FB_PIXEL_ID);fbq('track','PageView')}
+  if(GA_ID){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true})}
+}
+function track(ev,extra){
+  if(!trackOK)return;
+  try{
+    const fbMap={start:['trackCustom','StartCheck'],finish:['track','InitiateCheckout'],purchase:['track','Purchase']};
+    const gaMap={start:'start_check',finish:'begin_checkout',purchase:'purchase'};
+    if(window.fbq&&fbMap[ev])fbq(fbMap[ev][0],fbMap[ev][1],ev==='purchase'?{value:1,currency:'USD'}:{});
+    if(window.gtag&&gaMap[ev])gtag('event',gaMap[ev],ev==='purchase'?{value:1,currency:'USD',transaction_id:(extra||'')}:{});
+  }catch(e){}
+}
+(function initPrivacy(){
+  const ck=document.getElementById('cookie');
+  if(FB_PIXEL_ID||GA_ID){const c=consent();if(c==='yes')loadTrackers();else if(c!=='no')ck.hidden=false}
+  document.getElementById('ckYes').onclick=()=>{setConsent('yes');ck.hidden=true;loadTrackers()};
+  document.getElementById('ckNo').onclick=()=>{setConsent('no');ck.hidden=true};
+  if(CONTACT_EMAIL){
+    const a=document.createElement('a');a.href='mailto:'+CONTACT_EMAIL;a.textContent='Contact us';document.getElementById('contactLink').appendChild(a);
+    const pc=document.getElementById('pvContact');pc.append('You can contact us at ');const m=document.createElement('a');m.href='mailto:'+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;pc.append(m,'.');
+  }
+  const dlg=document.getElementById('privacy');
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-privacy]');if(o){e.preventDefault();dlg.hidden=false;document.body.style.overflow='hidden';dlg.querySelector('.x').focus();return}
+    if(e.target.closest('[data-close]')||e.target===dlg){dlg.hidden=true;document.body.style.overflow=''}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden){dlg.hidden=true;document.body.style.overflow=''}});
+})();
 function mailMsg(){const e=esc(st.email);return st.mail==='sent'?`A copy has been emailed to ${e}`:st.mail==='failed'?`We could not email ${e} just now. Please use "Copy my results" below.`:`Sending a copy to ${e}…`}
 function setMail(v){st.mail=v;const el=document.getElementById('mailnote');if(el)el.innerHTML=mailMsg()}
 function emailBody(){
@@ -564,7 +651,7 @@ async function sendEmail(){
     setMail(r.ok?'sent':'failed');
   }catch(e){setMail('failed')}
 }
-function unlock(id){st.verified=true;st.payId=id;st.mail='sending';setTimeout(sendEmail,2100);V=views();st.step=V.length-1;st.loading=true;render();setTimeout(()=>{st.loading=false;render()},2000)}
+function unlock(id){st.verified=true;st.payId=id;track('purchase',st.ref);st.mail='sending';setTimeout(sendEmail,2100);V=views();st.step=V.length-1;st.loading=true;render();setTimeout(()=>{st.loading=false;render()},2000)}
 function mountPP(){
   const box=document.getElementById('ppbox');if(!box||box.dataset.on)return;box.dataset.on='1';
   if(!PAYPAL_CLIENT_ID){box.innerHTML='<p class="hint">Payments are being set up. Please check back soon.</p>';return}
@@ -619,12 +706,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicOn)st
 function go(d){
   save();
   if(d==='reset'){st=blank();return render()}
-  if(st.step===0&&musicOn)stopMusic();
+  if(st.step===0){if(musicOn)stopMusic();track('start')}
   if(st.step===V.length-2&&!st.verified)return;
   const e=check();if(e){const el=document.getElementById('err');if(el)el.textContent=e;return}
   st.step=Math.min(st.step+1,V.length-1);
   if(st.step===V.length-1){st.loading=true;setTimeout(()=>{st.loading=false;render()},2000)}
-  if(st.step===V.length-2){st.payErr='';if(!st.ref)st.ref='MC-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+  if(st.step===V.length-2){track('finish');st.payErr='';if(!st.ref)st.ref='MC-'+Math.random().toString(36).slice(2,8).toUpperCase()}
   render();
 }
 app.addEventListener('click',ev=>{
@@ -633,6 +720,8 @@ app.addEventListener('click',ev=>{
   if(b.dataset.go)return go(b.dataset.go);
   if(b.dataset.topay){V=views();st.step=V.length-2;return render()}
   if(b.dataset.copy){const R=results(qlist()),t=[`Memory and focus check, ref ${st.ref}`,...Object.entries(R).map(([k,r])=>`${k==='memory'?'Memory (AD8 format)':'Attention and focus (ASRS v1.1 format)'}: ${r.band}, ${r.score}.\n${r.meaning}\nAreas that stood out: ${r.items.filter(i=>i.hit).map(i=>i.label).join(', ')||'none'}`),'Screening only, not a diagnosis.'].join('\n');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}return}
+  if(b.dataset.fam){if(musicOn)stopMusic();track('start');st.who='family';st.step=1;go('next');return}
+  if(b.dataset.print){document.querySelectorAll('details').forEach(d=>d.open=true);window.print();return}
   if(b.dataset.who){st.who=b.dataset.who;render();setTimeout(()=>go('next'),220);return}
   if(b.dataset.test){st.test=b.dataset.test;render();setTimeout(()=>go('next'),220);return}
   if(b.dataset.ans){const[id,v]=b.dataset.ans.split(':');st.a[id]=id.startsWith('foc')?+v:v;render();setTimeout(()=>go('next'),260);return}
