@@ -7,12 +7,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can you spare $1 for your mind?">
 <meta property="og:description" content="A memory and focus check designed by mental health doctors: early memory changes and adult ADHD in 25 questions.">
-<meta property="og:url" content="https://spare1dollarforyourmind.github.io/">
-<meta property="og:image" content="https://spare1dollarforyourmind.github.io/thumb.png">
+<meta property="og:url" content="https://braincheckonline.com/">
+<meta property="og:image" content="https://braincheckonline.com/thumb.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://spare1dollarforyourmind.github.io/thumb.png">
-<link rel="canonical" href="https://spare1dollarforyourmind.github.io/">
+<meta name="twitter:image" content="https://braincheckonline.com/thumb.png">
+<link rel="canonical" href="https://braincheckonline.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%232f6fdc'/%3E%3Cpath d='M40 16 C29 9 15 16 18 29 C10 33 10 47 19 51 C18 62 31 67 40 61 Z' fill='%23ffb3c7'/%3E%3Cpath d='M40 16 C51 9 65 16 62 29 C70 33 70 47 61 51 C62 62 49 67 40 61 Z' fill='%23ff98b4'/%3E%3C/svg%3E">
@@ -706,7 +706,7 @@ ${help}
 <tr><td style="padding:16px 28px 24px;border-top:1px solid #d3e5e1;font-size:12px;line-height:1.55;color:${SOFT}">
 This is a screening, not a diagnosis. It does not replace a consultation with a doctor.<br>
 Questions? Email <a href="mailto:${CONTACT_EMAIL}" style="color:${T}">${CONTACT_EMAIL}</a> and quote your reference ${RX(d.ref)}.<br>
-<a href="https://spare1dollarforyourmind.github.io" style="color:${T}">spare1dollarforyourmind.github.io</a></td></tr>
+<a href="https://braincheckonline.com" style="color:${T}">braincheckonline.com</a></td></tr>
 </table></div>`;
 }
 /* Tiny built-in PDF writer (no outside library): A4, Helvetica, shapes. Units: mm from top-left. */
@@ -788,7 +788,7 @@ function makePDF(){
   const n=doc.count();
   for(let p=0;p<n;p++){doc.goto(p);doc.line(M,283,W-M,283,LINE,0.3);
     doc.text(L1('A screening, not a diagnosis. It does not replace a consultation with a doctor.'),M,288,7.5,SOFT,false);
-    doc.text(L1(CONTACT_EMAIL+'  |  spare1dollarforyourmind.github.io'),M,292,7.5,SOFT,false);
+    doc.text(L1(CONTACT_EMAIL+'  |  braincheckonline.com'),M,292,7.5,SOFT,false);
     doc.text(`Page ${p+1} of ${n}`,W-M,292,7.5,SOFT,false,'right')}
   return doc.output();
 }
