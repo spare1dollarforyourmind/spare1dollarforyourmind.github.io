@@ -802,12 +802,17 @@ function downloadPDF(btn){
 async function sendEmail(){
   if(st.mailTried)return;st.mailTried=true;setMail('sending');
   if(GAS_URL){
-    const payload=JSON.stringify({to:st.email,name:st.name,ref:st.ref,payment_id:st.payId||'',html:reportHTML(),pdf:pdfB64()});
+    let html='',pdf='';
+    try{html=reportHTML()}catch(e){}
+    try{pdf=pdfB64()}catch(e){}
+    const payload=JSON.stringify({to:st.email,name:st.name,ref:st.ref,payment_id:st.payId||'',html,pdf});
+    let done=false;
     try{const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});
-      const j=await r.json().catch(()=>null);setMail(j?(j.ok?'sent':'failed'):(r.ok?'sent':'failed'))}
-    catch(e){ // the reply could not be read (browser rules); send again without reading it. The script never emails the same reference twice.
-      try{await fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});setMail('sent')}catch(e2){setMail('failed')}}
-    return;
+      const j=await r.json().catch(()=>null);done=j?!!j.ok:r.ok}
+    catch(e){ // reply could not be read: send again without reading it (the script never emails the same reference twice)
+      try{await fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});done=true}catch(e2){}}
+    if(done){setMail('sent');return}
+    // fall back to the previous email service below if the Gmail script could not be reached
   }
   const b=emailBody(),checks={mem:'Memory check',foc:'Attention and focus check',both:'Memory and attention checks'};
   let pdfParam={};
