@@ -74,6 +74,7 @@ input[type=text],input[type=tel],input[type=email],input[type=number],select{wid
 input:focus,select:focus,.opt:focus-visible,.btn:focus-visible,.back:focus-visible,.pay:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-weight:600;cursor:pointer}
+.check a{color:var(--bluetxt);font-weight:700}
 .check input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--blue)}
 .err{color:var(--err);font-weight:800;font-size:15px;margin:10px 0 0;min-height:1em}
 .qnum{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:4px 12px;margin-bottom:12px;color:#fff}
@@ -497,7 +498,7 @@ function views(){
    <label class="f" for="email">Email address</label><input type="email" id="email" autocomplete="email" inputmode="email" value="${esc(st.email)}">
    <label class="f" for="email2">Confirm email address</label><input type="email" id="email2" autocomplete="off" inputmode="email" value="${esc(st.email2)}">
    <label class="check"><input type="checkbox" id="c1"${st.c1?' checked':''}><span>I understand this is a screening, not a diagnosis.</span></label>
-   <label class="check"><input type="checkbox" id="c2"${st.c2?' checked':''}><span>I agree that my answers are used to work out my results and send them to my email. <a href="#" data-privacy="1">Privacy policy</a></span></label>
+   <label class="check"><input type="checkbox" id="c2"${st.c2?' checked':''}><span>I agree that my answers about memory and attention, which are health information, are used to work out my results and send them to my email. <a href="#" data-privacy="1">Privacy policy</a></span></label>
    <label class="check"><input type="checkbox" id="c3"${st.c3?' checked':''}><span>I may be contacted by email about the result.</span></label>
    <p class="err" id="err"></p><div style="height:6px"></div><button class="btn" data-go="next">Continue to payment</button></div></div>`,
  ()=>{const c=cty();return `<div class="card">${banner('#ffc93c','payD')}<div class="in">
