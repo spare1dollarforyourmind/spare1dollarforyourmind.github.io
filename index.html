@@ -547,7 +547,8 @@ function views(){
     ${R.focus&&R.focus.flag?`<li><b>For focus:</b> ask about a full adult ADHD assessment.</li>`:''}</ol></div>`:''}
    <div class="sos"><b>If you feel very low or think about harming yourself,</b> please talk to someone now. Call your local emergency number, or in the UK and Ireland call Samaritans free on <a href="tel:116123">116 123</a>, any time.</div>
    <p class="hint">These are screening results, not a diagnosis.</p>
-   <button class="btn no-print" data-print="1">Print or save as PDF</button>
+   <button class="btn no-print" data-pdf="1">Download PDF report</button>
+   <button class="ghost no-print" data-print="1">Print this page</button>
    <button class="ghost no-print" id="copy" data-copy="1">Copy my results</button>
    <p class="hint">If you notice sudden confusion, weakness, or trouble speaking or seeing, seek emergency care now.</p>
    <button class="ghost no-print" data-go="reset">Start a new check</button></div></div>`}
@@ -655,14 +656,167 @@ function emailBody(){
   }
   return {results:lines.join('\n').trim(),next_steps:steps.map(t=>'- '+t).join('\n')};
 }
+/* ===== RESULTS REPORT: designed email (HTML) and PDF ===== */
+const GAS_URL='https://script.google.com/macros/s/AKfycbyRkCTqjkY_x2aErYtE4zDyokvIz37uNI1reV7viataoAX77qqGZ7TYWG83-DxR6m8Sbw/exec'; // free option: paste your Google Apps Script web app URL here to send the email with the PDF attached through Gmail
+const EMAIL_PDF=false; // set to true ONLY after upgrading EmailJS to a plan with attachments and adding a Variable Attachment (parameter: report_pdf)
+const RX=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function reportData(){
+  const R=results(qlist()),fam=st.who==='family';
+  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const steps=[];Object.values(R).forEach(r=>r.tips.forEach(t=>{if(!steps.includes(t))steps.push(t)}));
+  const flags=Object.values(R).some(r=>r.flag);
+  return{R,fam,date,steps,flags,name:st.name||'',ref:st.ref,check:{mem:'Memory check',foc:'Attention and focus check',both:'Memory and attention checks'}[st.test]||''};
+}
+function reportHTML(){
+  const d=reportData(),T='#0f766e',INKC='#123a37',SOFT='#557571';
+  const card=(k,r)=>{
+    const col=r.flag?'#e8590c':'#2b8a3e',bg=r.flag?'#fff4e6':'#ebfbee',title=k==='memory'?'Memory check':'Attention and focus check',tool=k==='memory'?'AD8 format':'ASRS v1.1 format';
+    const pct=Math.max(3,Math.round(r.n/r.max*100)),cutp=Math.round(r.cut/r.max*100);
+    const areas=r.items.filter(i=>i.hit).map(i=>RX(i.label));
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #d3e5e1;border-radius:14px;margin:0 0 18px;border-collapse:separate"><tr><td style="padding:18px 20px">
+<p style="margin:0;font-size:12px;color:${SOFT};text-transform:uppercase;letter-spacing:.06em">${title} &middot; ${tool}</p>
+<p style="margin:6px 0 10px;font-size:20px;font-weight:700;color:${INKC}">${RX(r.band)}</p>
+<span style="display:inline-block;background:${bg};color:${col};font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px">Score ${r.n} of ${r.max} &middot; cut-off ${r.cut}</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 4px;border-radius:99px;overflow:hidden"><tr><td width="${pct}%" style="background:${col};height:10px;font-size:0;line-height:0">&nbsp;</td><td style="background:#e3ece9;height:10px;font-size:0;line-height:0">&nbsp;</td></tr></table>
+<p style="margin:0 0 12px;font-size:12px;color:${SOFT}">0 &nbsp;&middot;&nbsp; screening cut-off ${r.cut} (${cutp}%) &nbsp;&middot;&nbsp; ${r.max}</p>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.55;color:${INKC}">${RX(r.meaning)}</p>
+${areas.length?`<p style="margin:0;font-size:14px;line-height:1.5;color:${INKC}"><b>Areas that stood out:</b> ${areas.join(', ')}</p>`:''}
+</td></tr></table>`};
+  const help=d.flags?`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff4e0;border:1px solid #f2a541;border-radius:14px;margin:0 0 18px"><tr><td style="padding:16px 20px;font-size:15px;line-height:1.55;color:${INKC}">
+<p style="margin:0 0 6px;font-size:17px;font-weight:700">${d.fam?'The':'Your'} score is higher. What now?</p>
+<p style="margin:0">Don't panic. A higher score is common and has many possible causes, such as stress, poor sleep, low mood, thyroid problems or medicines. Book a GP or doctor appointment in the next few weeks and show them this report.</p></td></tr></table>`:'';
+  return `<div style="margin:0;padding:24px 12px;background:#eef6f4;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border-collapse:separate">
+<tr><td style="background:${T};padding:26px 28px;color:#ffffff">
+<p style="margin:0;font-size:13px;opacity:.85;letter-spacing:.05em;text-transform:uppercase">Can you spare $1 for your mind?</p>
+<p style="margin:6px 0 0;font-size:24px;font-weight:700">Your memory and focus report</p></td></tr>
+<tr><td style="padding:24px 28px 6px">
+<p style="margin:0 0 14px;font-size:16px;color:${INKC}">${d.fam?'Hello,':`Dear ${RX(d.name)},`}</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:${INKC}">Thank you for completing the check${d.fam?` for ${RX(d.name)}`:''}. Your results are below. ${EMAIL_PDF||GAS_URL?'Your PDF report is attached, ready':'You can print this email'} to show your GP or doctor.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e6f4f1;border-radius:12px;margin:0 0 20px"><tr>
+<td style="padding:12px 16px;font-size:13px;color:${SOFT}">Reference<br><b style="font-size:15px;color:${INKC}">${RX(d.ref)}</b></td>
+<td style="padding:12px 16px;font-size:13px;color:${SOFT}">Date<br><b style="font-size:15px;color:${INKC}">${RX(d.date)}</b></td>
+<td style="padding:12px 16px;font-size:13px;color:${SOFT}">Check<br><b style="font-size:15px;color:${INKC}">${RX(d.check)}</b></td></tr></table>
+${Object.entries(d.R).map(([k,r])=>card(k,r)).join('')}
+${help}
+<p style="margin:0 0 8px;font-size:18px;font-weight:700;color:${INKC}">Your next steps</p>
+<ul style="margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.6;color:${INKC}">${d.steps.map(t=>`<li style="margin:0 0 4px">${RX(t)}</li>`).join('')}</ul>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e6f4f1;border-radius:12px;margin:0 0 20px"><tr><td style="padding:12px 16px;font-size:14px;line-height:1.5;color:${INKC}"><b>If you feel very low or think about harming yourself,</b> please talk to someone now. Call your local emergency number, or in the UK and Ireland call Samaritans free on 116 123, any time.</td></tr></table>
+</td></tr>
+<tr><td style="padding:16px 28px 24px;border-top:1px solid #d3e5e1;font-size:12px;line-height:1.55;color:${SOFT}">
+This is a screening, not a diagnosis. It does not replace a consultation with a doctor.<br>
+Questions? Email <a href="mailto:${CONTACT_EMAIL}" style="color:${T}">${CONTACT_EMAIL}</a> and quote your reference ${RX(d.ref)}.<br>
+<a href="https://spare1dollarforyourmind.github.io" style="color:${T}">spare1dollarforyourmind.github.io</a></td></tr>
+</table></div>`;
+}
+/* Tiny built-in PDF writer (no outside library): A4, Helvetica, shapes. Units: mm from top-left. */
+const PDFW={n:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,761,222,556,333,1000,556,556,333,1000,667,333,1000,761,611,761,761,222,222,333,333,350,556,1000,333,1000,500,333,944,761,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],b:[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,761,278,556,500,1000,556,556,333,1000,667,333,1000,761,611,761,761,278,278,500,500,350,556,1000,333,1000,556,333,944,761,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]};
+function MiniPDF(){
+  const K=72/25.4,H=842,pages=[];let cur=null;
+  const f=v=>(Math.round(v*100)/100).toString();
+  const X=mm=>f(mm*K),Y=mm=>f(H-mm*K);
+  const rgb=c=>c.map(v=>f(v/255)).join(' ');
+  const esc=s=>s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const api={
+    page(){cur=[];pages.push(cur);return api},
+    width(s,size,bold){const w=bold?PDFW.b:PDFW.n;let t=0;for(const ch of s){const c=ch.charCodeAt(0);t+=(c>=32&&c<=255)?w[c-32]:556}return t*size/1000/K},
+    wrap(s,size,bold,max){const out=[];let line='';for(const word of s.split(/\s+/)){const tryl=line?line+' '+word:word;if(api.width(tryl,size,bold)>max&&line){out.push(line);line=word}else line=tryl}if(line)out.push(line);return out},
+    text(s,x,y,size,col,bold,align){const w=api.width(s,size,bold);const xx=align==='right'?x-w:align==='center'?x-w/2:x;cur.push(`BT /${bold?'F2':'F1'} ${f(size)} Tf ${rgb(col)} rg ${X(xx)} ${Y(y)} Td (${esc(s)}) Tj ET`);return api},
+    rect(x,y,w,h,fill,stroke,r){r=r||0;const x0=x*K,y0=H-(y+h)*K,W=w*K,HH=h*K,R=Math.min(r*K,W/2,HH/2),c=0.5523*R;
+      let p;if(!R)p=`${f(x0)} ${f(y0)} ${f(W)} ${f(HH)} re`;else p=[`${f(x0+R)} ${f(y0)} m`,`${f(x0+W-R)} ${f(y0)} l`,`${f(x0+W-R+c)} ${f(y0)} ${f(x0+W)} ${f(y0+R-c)} ${f(x0+W)} ${f(y0+R)} c`,`${f(x0+W)} ${f(y0+HH-R)} l`,`${f(x0+W)} ${f(y0+HH-R+c)} ${f(x0+W-R+c)} ${f(y0+HH)} ${f(x0+W-R)} ${f(y0+HH)} c`,`${f(x0+R)} ${f(y0+HH)} l`,`${f(x0+R-c)} ${f(y0+HH)} ${f(x0)} ${f(y0+HH-R+c)} ${f(x0)} ${f(y0+HH-R)} c`,`${f(x0)} ${f(y0+R)} l`,`${f(x0)} ${f(y0+R-c)} ${f(x0+R-c)} ${f(y0)} ${f(x0+R)} ${f(y0)} c`,'h'].join(' ');
+      cur.push(`${fill?rgb(fill)+' rg ':''}${stroke?rgb(stroke)+' RG 0.6 w ':''}${p} ${fill&&stroke?'B':fill?'f':'S'}`);return api},
+    circle(x,y,r,fill){return api.rect(x-r,y-r,2*r,2*r,fill,null,r)},
+    line(x1,y1,x2,y2,col,w){cur.push(`${rgb(col)} RG ${f(w||0.5)} w ${X(x1)} ${Y(y1)} m ${X(x2)} ${Y(y2)} l S`);return api},
+    count(){return pages.length},
+    goto(i){cur=pages[i];return api},
+    output(){
+      const objs=[];const add=s=>{objs.push(s);return objs.length};
+      const cat=add(''),pg=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+      const kids=[];
+      pages.forEach(c=>{const body=c.join('\n');const cs=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);kids.push(add(`<< /Type /Page /Parent ${pg} 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`))});
+      objs[cat-1]=`<< /Type /Catalog /Pages ${pg} 0 R >>`;objs[pg-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+      let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
+      objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+      const xref=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+      out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+      return out}
+  };
+  return api.page();
+}
+const L1=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7E\xA0-\xFF]/g,'');
+function makePDF(){
+  const d=reportData(),doc=MiniPDF();
+  const W=210,M=16,CW=W-2*M,TEAL=[15,118,110],INKC=[18,58,55],SOFT=[85,117,113],LINE=[211,229,225],MINT=[230,244,241];
+  let y=0;
+  const need=h=>{if(y+h>278){doc.page();y=20}};
+  const para=(s,size,col,bold,x=M,w=CW,lh=1.45)=>{doc.wrap(L1(s),size,bold,w).forEach(l=>{need(size*0.353*lh);doc.text(l,x,y,size,col,bold);y+=size*0.353*lh})};
+  doc.rect(0,0,W,36,TEAL);
+  doc.text('CAN YOU SPARE $1 FOR YOUR MIND?',M,14,8.5,[204,236,230],true);
+  doc.text('Memory and focus report',M,26,20,[255,255,255],true);
+  y=46;
+  doc.rect(M,y,CW,17,MINT,null,3);
+  [['Name',d.name],['Reference',d.ref],['Date',d.date]].forEach(([a,b],i)=>{const x=M+5+i*(CW/3);doc.text(a,x,y+6.5,8,SOFT,false);doc.text(L1(b).slice(0,26),x,y+12.5,10.5,INKC,true)});
+  y+=25;
+  para('Check taken: '+d.check+(d.fam?' (answered by a family member)':''),9.5,SOFT,false);y+=3;
+  Object.entries(d.R).forEach(([k,r])=>{
+    need(62);const col=r.flag?[232,89,12]:[43,138,62],soft=r.flag?[255,244,230]:[235,251,238];
+    para(k==='memory'?'MEMORY CHECK  |  AD8 FORMAT':'ATTENTION AND FOCUS CHECK  |  ASRS v1.1 FORMAT',8.5,SOFT,true);y+=1.5;
+    para(r.band,15,INKC,true);y+=1;
+    const lab=`Score ${r.n} of ${r.max}   |   cut-off ${r.cut}`,lw=doc.width(lab,9.5,true)+8;
+    doc.rect(M,y-4.6,lw,7,soft,null,3.5);doc.text(lab,M+4,y+0.4,9.5,col,true);y+=8;
+    doc.rect(M,y,CW,3.4,[227,236,233],null,1.7);doc.rect(M,y,Math.max(4,CW*r.n/r.max),3.4,col,null,1.7);
+    const cx=M+CW*r.cut/r.max;doc.line(cx,y-1.4,cx,y+4.8,INKC,0.6);y+=8.5;
+    doc.text('0',M,y,8,SOFT,false);doc.text('cut-off '+r.cut,cx,y,8,SOFT,false,'center');doc.text(String(r.max),M+CW,y,8,SOFT,false,'right');y+=7;
+    para(r.meaning,10.5,INKC,false);y+=1.5;
+    const areas=r.items.filter(i=>i.hit).map(i=>i.label);
+    if(areas.length){para('Areas that stood out: '+areas.join(', '),9.5,SOFT,false)}
+    y+=3;doc.line(M,y,M+CW,y,LINE,0.4);y+=8;
+  });
+  if(d.flags){
+    const body="Don't panic. A higher score is common and has many possible causes, such as stress, poor sleep, low mood, thyroid problems or medicines. Book a GP or doctor appointment in the next few weeks and show them this report.";
+    const lines=doc.wrap(body,9.8,false,CW-10),h=10+lines.length*5;need(h+4);
+    doc.rect(M,y-5,CW,h,[255,244,224],[242,165,65],3);y+=0.5;
+    doc.text((d.fam?'The':'Your')+' score is higher. What now?',M+5,y,11.5,INKC,true);y+=6;
+    lines.forEach(l=>{doc.text(l,M+5,y,9.8,INKC,false);y+=5});y+=6;
+  }
+  need(14);para('Your next steps',13,INKC,true);y+=1.5;
+  d.steps.forEach(t=>{need(8);doc.circle(M+1.6,y-1.3,1.1,TEAL);para(t,10.3,INKC,false,M+6,CW-6);y+=1.2});
+  y+=4;
+  const sos='If you feel very low or think about harming yourself, please talk to someone now. Call your local emergency number, or in the UK and Ireland call Samaritans free on 116 123, any time.';
+  const sl=doc.wrap(sos,9,false,CW-10),sh=6+sl.length*4.6;need(sh+2);
+  doc.rect(M,y-4.5,CW,sh,MINT,null,3);sl.forEach(l=>{doc.text(l,M+5,y+0.5,9,INKC,false);y+=4.6});
+  const n=doc.count();
+  for(let p=0;p<n;p++){doc.goto(p);doc.line(M,283,W-M,283,LINE,0.3);
+    doc.text(L1('A screening, not a diagnosis. It does not replace a consultation with a doctor.'),M,288,7.5,SOFT,false);
+    doc.text(L1(CONTACT_EMAIL+'  |  spare1dollarforyourmind.github.io'),M,292,7.5,SOFT,false);
+    doc.text(`Page ${p+1} of ${n}`,W-M,292,7.5,SOFT,false,'right')}
+  return doc.output();
+}
+const pdfB64=()=>btoa(makePDF());
+function downloadPDF(btn){
+  try{const bin=makePDF(),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i)&255;
+    const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=`Mind-check-report-${st.ref}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+  catch(e){btn.textContent='Could not create the PDF. Please use Print instead.'}
+}
+
 async function sendEmail(){
   if(st.mailTried)return;st.mailTried=true;setMail('sending');
+  if(GAS_URL){
+    const payload=JSON.stringify({to:st.email,name:st.name,ref:st.ref,payment_id:st.payId||'',html:reportHTML(),pdf:pdfB64()});
+    try{const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});
+      const j=await r.json().catch(()=>null);setMail(j?(j.ok?'sent':'failed'):(r.ok?'sent':'failed'))}
+    catch(e){ // the reply could not be read (browser rules); send again without reading it. The script never emails the same reference twice.
+      try{await fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});setMail('sent')}catch(e2){setMail('failed')}}
+    return;
+  }
   const b=emailBody(),checks={mem:'Memory check',foc:'Attention and focus check',both:'Memory and attention checks'};
+  let pdfParam={};
+  if(EMAIL_PDF){try{pdfParam={report_pdf:'data:application/pdf;base64,'+pdfB64()}}catch(e){}}
   try{
     const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{
         to_email:st.email,to_name:st.name,ref:st.ref,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),
-        check:checks[st.test]||'',results:b.results,next_steps:b.next_steps,age:st.age,country:st.country,relation:st.rel||'Self',payment_id:st.payId||''}})});
+        check:checks[st.test]||'',results:b.results,next_steps:b.next_steps,age:st.age,country:st.country,relation:st.rel||'Self',payment_id:st.payId||'',report_html:reportHTML(),...pdfParam}})});
     setMail(r.ok?'sent':'failed');
   }catch(e){setMail('failed')}
 }
@@ -744,6 +898,7 @@ app.addEventListener('click',ev=>{
   if(b.dataset.topay){V=views();st.step=V.length-2;return render()}
   if(b.dataset.copy){const R=results(qlist()),t=[`Memory and focus check, ref ${st.ref}`,...Object.entries(R).map(([k,r])=>`${k==='memory'?'Memory (AD8 format)':'Attention and focus (ASRS v1.1 format)'}: ${r.band}, ${r.score}.\n${r.meaning}\nAreas that stood out: ${r.items.filter(i=>i.hit).map(i=>i.label).join(', ')||'none'}`),'Screening only, not a diagnosis.'].join('\n');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}return}
   if(b.dataset.start){if(musicOn)stopMusic();track('start');const v=b.dataset.start;st.who=v==='self'?'self':'family';if(v==='parent'&&!st.rel)st.rel='Son or daughter';st.step=1;go('next');return}
+  if(b.dataset.pdf){downloadPDF(b);return}
   if(b.dataset.print){document.querySelectorAll('details').forEach(d=>d.open=true);window.print();return}
   if(b.dataset.who){st.who=b.dataset.who;pick(b);return}
   if(b.dataset.test){st.test=b.dataset.test;pick(b);return}
