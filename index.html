@@ -156,6 +156,13 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
 .cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:540px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(10,30,28,.25);font-size:14px}
 .cookie[hidden]{display:none}.cookie p{margin:0 0 10px}.cookie a{color:var(--blue);font-weight:700}
 .cookie-b{display:flex;gap:10px}.cookie-b .btn,.cookie-b .ghost{flex:1;margin:0;padding:12px}
+.whocards{display:grid;gap:10px}
+.wcard{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
+.wcard:hover,.wcard:focus-visible{border-color:var(--blue);transform:translateY(-1px)}
+.wcard .wc-ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--blue2);display:grid;place-items:center}
+.wcard .wc-ico svg{width:38px;height:38px}
+.wcard b{display:block;font-size:17px}.wcard .wc-t span{display:block;font-size:14px;color:var(--soft);line-height:1.35;margin-top:2px}
+.wcard .wc-a{flex:none;margin-left:auto;font-size:22px;font-weight:800;color:var(--blue)}
 .famcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:14px;border-radius:20px;border:2px solid #f2a541;background:#fff4e0;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .famcard .fc-ico{flex:none;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center}
 .famcard .fc-ico svg{width:38px;height:38px}
@@ -172,16 +179,16 @@ h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;margin:0
  details>summary{list-style:none}
  *{animation:none!important}
 }
-@keyframes walkL{from{transform:translateX(-190px)}to{transform:none}}
-@keyframes walkR{from{transform:translateX(230px)}to{transform:none}}
+@keyframes walkL{from{opacity:0;transform:translateX(-110px)}to{opacity:1;transform:none}}
+@keyframes walkR{from{opacity:0;transform:translateX(130px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
-@keyframes popin{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
-.walkL{animation:walkL 2.2s cubic-bezier(.3,.6,.4,1) both}
-.walkR{animation:walkR 2.2s cubic-bezier(.3,.6,.4,1) both}
-.bob{animation:bob .37s ease-in-out 6}
-.popin{transform-box:fill-box;transform-origin:20% 100%;animation:popin .6s ease-out 2.2s both}
+@keyframes popin{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.walkL{animation:walkL 2.6s cubic-bezier(.22,.61,.36,1) .2s both}
+.walkR{animation:walkR 2.6s cubic-bezier(.22,.61,.36,1) .2s both}
+.bob{animation:none}
+.popin{transform-box:fill-box;transform-origin:20% 100%;animation:popin .9s cubic-bezier(.22,.61,.36,1) 2.6s both}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
-.hsway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+.hsway{animation:none}
 .hfloat{animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.hpulse,.hfloat,.hsway,.walkL,.walkR,.bob,.popin{animation:none;opacity:1}}
@@ -428,7 +435,12 @@ function views(){
    <div class="price-tag"><b>$1</b><span>Less than a cup of tea</span></div>
    <button class="btn" data-go="next">Start the check</button>
    <p class="note">This is a screening, not a diagnosis.</p>
-   <button class="famcard" data-fam="1"><span class="fc-ico">${ICON.two}</span><span class="fc-t"><b>Worried about Mum or Dad?</b><span>Answer for a parent or relative in 2 minutes. Family often notice memory changes first.</span></span><span class="fc-a" aria-hidden="true">&rarr;</span></button>
+   <h3 class="sec">Who are you worried about?</h3>
+   <div class="whocards">
+    <button class="wcard" data-start="self"><span class="wc-ico">${ICON.one}</span><span class="wc-t"><b>Me</b><span>Worried about your memory or focus?</span></span><span class="wc-a" aria-hidden="true">&rarr;</span></button>
+    <button class="wcard" data-start="parent"><span class="wc-ico">${ICON.two}</span><span class="wc-t"><b>Mum or Dad</b><span>Noticed changes in a parent?</span></span><span class="wc-a" aria-hidden="true">&rarr;</span></button>
+    <button class="wcard" data-start="other"><span class="wc-ico"><svg viewBox="0 0 80 80"><path d="M40 66 C18 52 10 40 12 28 C14 16 30 12 40 24 C50 12 66 16 68 28 C70 40 62 52 40 66Z" fill="#ff7a59"/><path d="M26 30 Q28 22 36 24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg></span><span class="wc-t"><b>Someone else</b><span>Partner, relative or friend</span></span><span class="wc-a" aria-hidden="true">&rarr;</span></button>
+   </div>
    <div class="peek"><p class="peek-t">Your personal report <span>Sample</span></p>
     <div class="rep">
      <div class="rep-h"><span class="rep-dot"></span>Report ready in 2 seconds</div>
@@ -720,7 +732,7 @@ app.addEventListener('click',ev=>{
   if(b.dataset.go)return go(b.dataset.go);
   if(b.dataset.topay){V=views();st.step=V.length-2;return render()}
   if(b.dataset.copy){const R=results(qlist()),t=[`Memory and focus check, ref ${st.ref}`,...Object.entries(R).map(([k,r])=>`${k==='memory'?'Memory (AD8 format)':'Attention and focus (ASRS v1.1 format)'}: ${r.band}, ${r.score}.\n${r.meaning}\nAreas that stood out: ${r.items.filter(i=>i.hit).map(i=>i.label).join(', ')||'none'}`),'Screening only, not a diagnosis.'].join('\n');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}return}
-  if(b.dataset.fam){if(musicOn)stopMusic();track('start');st.who='family';st.step=1;go('next');return}
+  if(b.dataset.start){if(musicOn)stopMusic();track('start');const v=b.dataset.start;st.who=v==='self'?'self':'family';if(v==='parent'&&!st.rel)st.rel='Son or daughter';st.step=1;go('next');return}
   if(b.dataset.print){document.querySelectorAll('details').forEach(d=>d.open=true);window.print();return}
   if(b.dataset.who){st.who=b.dataset.who;render();setTimeout(()=>go('next'),220);return}
   if(b.dataset.test){st.test=b.dataset.test;render();setTimeout(()=>go('next'),220);return}
